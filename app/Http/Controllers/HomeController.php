@@ -21,7 +21,10 @@ class HomeController extends Controller
      */
     public function index()
     {
-        return redirect()->route('dashboard', ['locale' => app()->getLocale()]);
+        return view('guest-guide.index', [
+            'guide' => config('villa-guest-guide'),
+        ]);
+        // return redirect()->route('dashboard', ['locale' => app()->getLocale()]);
     }
 
     public function settingLocale(Request $request)

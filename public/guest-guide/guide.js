@@ -1,0 +1,121 @@
+(function ($) {
+    'use strict';
+    const guide = window.VILLA_GUIDE_CONFIG || {};
+    const lexicon = {
+        en: {
+            navEssentials: 'Essentials', navAssistance: 'Assistance', navSafety: 'Safety', navExplore: 'Explore', needHelp: 'Need help?',
+            eyebrow: 'JEPARA, INDONESIA', heroTitle: 'Welcome,<br>', heroSubtitle: 'We are happy to have you. Everything you need for your stay is here.', exploreGuide: 'Explore the guide', talkToTeam: 'Need help?', heroFootnote: 'A little more ease, a lot more time to unwind.', visualLabel: 'Q Residence', floatingCaption: 'MAKE YOURSELF AT HOME', floatingText: "We're happy you're here.",
+            quickWifiTitle: 'Get connected', quickWifiSub: 'Wi-Fi & password', quickHelpTitle: "We're here to help", quickHelpSub: 'Villa manager', quickMealsTitle: 'Meal times', quickMealsSub: 'Breakfast & more', quickSafetyTitle: 'Stay safe', quickSafetySub: 'Emergency contacts',
+            sectionOne: '01 / YOUR PEOPLE', helpTitle: 'A friendly face, any time.', helpSubtitle: 'For fresh towels, housekeeping, breakfast requests or anything else, our villa team is here for you.', replyNotice: 'We usually reply within 10 minutes',
+            sectionTwo: '02 / THE ESSENTIALS', essentialsTitle: 'The little things, sorted.', essentialsSubtitle: 'Everything to help you settle in and make the most of your stay.', easyAccess: 'EASY ACCESS', wifiTitle: 'Wi-Fi, ready for you.', wifiSubtitle: 'Stay connected, share the moments, and make yourself at home.', networkLabel: 'NETWORK', passwordLabel: 'PASSWORD', copyPassword: 'Copy password', showPassword: 'Show password', hidePassword: 'Hide password', dailyDining: 'DAILY DINING', mealsTitle: 'Good food, good days.', mealsSubtitle: 'A little fuel for your adventures, at a relaxed pace.', allergiesNote: 'Please tell our team if you have any food allergies.',
+            breakfast: 'Breakfast', lunch: 'Lunch', dinner: 'Dinner', breakfastDesc: 'American breakfast. Nasi goreng on request. Coffee, tea or matcha.', lunchDesc: 'Usually served around midday.', dinnerDesc: 'Usually served in the evening.', usually: 'usually',
+            waterTitle: 'Drinking water', waterDesc: "Please don't drink tap water. Fresh drinking water is provided — ask the villa manager whenever you need more.", dogsTitle: 'Our four-legged friends', dogsDesc: 'Dogs live on the property and are cared for by our team. If you prefer some distance or have an allergy, just let us know.',
+            sectionThree: '03 / PEACE OF MIND', safetyTitle: "You're in good hands.", safetySubtitle: 'Important information, easy to find whenever you need it.', emergencyTitle: 'Emergency numbers', emergencySubtitle: 'Tap a number to call from your phone.', general: 'General', police: 'Police', ambulance: 'Ambulance', fire: 'Fire', nearestHospital: 'NEAREST HOSPITAL', callHospital: 'Call hospital', viewMap: 'View map', emergencyNote: 'For urgent assistance, contact emergency services first.',
+            sectionFour: '04 / GOOD TO KNOW', moreTitle: 'More about your stay.', moreSubtitle: 'Helpful details and a few simple house guidelines.', rulesTitle: 'House rules', rulesBody: '<strong>No smoking inside the rooms.</strong> Outdoor smoking is permitted; please use an ashtray and extinguish cigarettes fully.', rulesPending: 'Quiet hours and visitor rules will be added soon.', stayBasicsTitle: 'Stay basics', comingSoon: 'COMING SOON', stayBasicsBody: 'Check-in, check-out, housekeeping, air conditioning, TV, hot water and safe box.', poolTitle: 'Pool, safety & evacuation', poolBody: 'Pool hours, evacuation routes, assembly point, first-aid kit and fire extinguisher details.', aroundTitle: 'Around Jepara', aroundBody: 'Restaurants, shops, pharmacies, ATMs, activities and transportation recommendations.', checkoutTitle: 'Until next time.', checkoutBody: 'Check-out instructions and a way to leave feedback will be available soon. We hope you enjoy every moment of your stay.',
+            footerMessage: 'Made for an easier, warmer stay in Jepara.', backToTop: 'Back to top', footerDisclaimer: 'Guest information · English / Bahasa Indonesia', mobileHome: 'Home', mobileHelp: 'Help', mobileSafety: 'Safety',
+            onDuty: 'On duty now', offDuty: 'Next shift', onDutyTeam: 'Available to assist you', scheduledTeam: 'Here for your next shift', call: 'Call', whatsapp: 'WhatsApp', dayShift: 'Day shift', nightShift: 'Night shift', phoneMissing: 'Contact number has not been configured yet.', copied: 'Wi-Fi password copied!', copyFailed: 'Could not copy automatically. Please select the password.', networkUnknown: 'Wi-Fi is not configured',
+        },
+        id: {
+            navEssentials: 'Kebutuhan utama', navAssistance: 'Bantuan', navSafety: 'Keamanan', navExplore: 'Informasi', needHelp: 'Butuh bantuan?',
+            eyebrow: 'JEPARA, INDONESIA', heroTitle: 'Selamat Datang,<br>', heroSubtitle: 'Seluruh informasi untuk pengalaman menginap yang nyaman dan berkesan, tersusun praktis dalam satu tempat.', exploreGuide: 'Jelajahi panduan', talkToTeam: 'Hubungi tim villa', heroFootnote: 'Lebih praktis, lebih banyak waktu untuk bersantai.', visualLabel: 'ILUSTRASI VILLA', floatingCaption: 'SELAMAT MENIKMATI', floatingText: 'Senang menyambut Anda.',
+            quickWifiTitle: 'Hubungkan perangkat', quickWifiSub: 'Wi-Fi & kata sandi', quickHelpTitle: 'Kami siap membantu', quickHelpSub: 'Pengelola villa', quickMealsTitle: 'Jam makan', quickMealsSub: 'Sarapan & lainnya', quickSafetyTitle: 'Tetap aman', quickSafetySub: 'Kontak darurat',
+            sectionOne: '01 / TIM KAMI', helpTitle: 'Selalu ada yang membantu.', helpSubtitle: 'Butuh handuk tambahan, layanan kebersihan, sarapan lebih awal, atau bantuan lain? Tim villa siap membantu.', replyNotice: 'Biasanya kami membalas dalam 10 menit',
+            sectionTwo: '02 / INFORMASI UTAMA', essentialsTitle: 'Semua kebutuhan lebih mudah.', essentialsSubtitle: 'Informasi praktis agar Anda betah dan menikmati masa menginap.', easyAccess: 'AKSES MUDAH', wifiTitle: 'Wi-Fi siap digunakan.', wifiSubtitle: 'Tetap terhubung dan bagikan momen spesial selama menginap.', networkLabel: 'JARINGAN', passwordLabel: 'KATA SANDI', copyPassword: 'Salin kata sandi', showPassword: 'Tampilkan kata sandi', hidePassword: 'Sembunyikan kata sandi', dailyDining: 'JADWAL MAKAN', mealsTitle: 'Makan enak, hari menyenangkan.', mealsSubtitle: 'Nikmati santapan dengan jadwal yang santai.', allergiesNote: 'Mohon informasikan alergi makanan kepada tim kami.',
+            breakfast: 'Sarapan', lunch: 'Makan siang', dinner: 'Makan malam', breakfastDesc: 'Sarapan ala Amerika. Nasi goreng tersedia atas permintaan. Kopi, teh, atau matcha.', lunchDesc: 'Biasanya disajikan sekitar tengah hari.', dinnerDesc: 'Biasanya disajikan pada malam hari.', usually: 'sekitar',
+            waterTitle: 'Air minum', waterDesc: 'Jangan minum air dari keran. Air minum telah disediakan — hubungi pengelola villa jika membutuhkan tambahan.', dogsTitle: 'Sahabat berbulu kami', dogsDesc: 'Terdapat anjing yang tinggal di properti dan dirawat tim kami. Bila Anda alergi, takut, atau ingin menjaga jarak, beri tahu pengelola villa.',
+            sectionThree: '03 / KEAMANAN & KENYAMANAN', safetyTitle: 'Keamanan Anda prioritas kami.', safetySubtitle: 'Informasi penting yang mudah ditemukan saat dibutuhkan.', emergencyTitle: 'Nomor darurat', emergencySubtitle: 'Ketuk nomor untuk menelepon melalui ponsel.', general: 'Darurat umum', police: 'Polisi', ambulance: 'Ambulans', fire: 'Pemadam kebakaran', nearestHospital: 'RUMAH SAKIT TERDEKAT', callHospital: 'Hubungi RS', viewMap: 'Lihat peta', emergencyNote: 'Untuk kondisi darurat, hubungi layanan darurat terlebih dahulu.',
+            sectionFour: '04 / PANDUAN MENGINAP', moreTitle: 'Lebih banyak hal penting.', moreSubtitle: 'Beragam informasi dan aturan sederhana selama menginap.', rulesTitle: 'Peraturan villa', rulesBody: '<strong>Dilarang merokok di dalam kamar.</strong> Merokok diperbolehkan di luar ruangan; gunakan asbak dan pastikan rokok benar-benar padam.', rulesPending: 'Ketentuan jam tenang dan tamu akan ditambahkan.', stayBasicsTitle: 'Informasi menginap', comingSoon: 'SEGERA HADIR', stayBasicsBody: 'Check-in, check-out, kebersihan, AC, TV, air panas, dan brankas.', poolTitle: 'Kolam, keselamatan & evakuasi', poolBody: 'Jam kolam renang, rute evakuasi, titik kumpul, P3K, dan alat pemadam kebakaran.', aroundTitle: 'Seputar Jepara', aroundBody: 'Rekomendasi restoran, toko, apotek, ATM, wisata, dan transportasi.', checkoutTitle: 'Sampai jumpa lagi.', checkoutBody: 'Panduan check-out dan formulir masukan segera tersedia. Semoga pengalaman menginap Anda menyenangkan.',
+            footerMessage: 'Dibuat agar pengalaman menginap di Jepara lebih mudah dan hangat.', backToTop: 'Kembali ke atas', footerDisclaimer: 'Panduan tamu · English / Bahasa Indonesia', mobileHome: 'Beranda', mobileHelp: 'Bantuan', mobileSafety: 'Darurat',
+            onDuty: 'Sedang bertugas', offDuty: 'Shift berikutnya', onDutyTeam: 'Siap membantu Anda', scheduledTeam: 'Bertugas pada shift berikutnya', call: 'Telepon', whatsapp: 'WhatsApp', dayShift: 'Shift pagi', nightShift: 'Shift malam', phoneMissing: 'Nomor kontak belum dikonfigurasi.', copied: 'Kata sandi Wi-Fi berhasil disalin!', copyFailed: 'Tidak bisa menyalin otomatis. Silakan pilih kata sandi.', networkUnknown: 'Wi-Fi belum dikonfigurasi'
+        }
+    };
+
+    let lang = 'en';
+    try { lang = localStorage.getItem('villa-guide-lang') === 'id' ? 'id' : 'en'; } catch (e) { }
+    let visiblePassword = false;
+    let toastTimer;
+    function t(key) { return (lexicon[lang] && lexicon[lang][key]) || lexicon.en[key] || key; }
+    function safe(value) { return String(value == null ? '' : value).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch])); }
+    function svg(name) { return '<svg class="icon" aria-hidden="true"><use href="#i-' + name + '"/></svg>'; }
+    function showToast(message) { clearTimeout(toastTimer); $('#toastText').text(message); $('#actionToast').addClass('show'); toastTimer = setTimeout(() => $('#actionToast').removeClass('show'), 3000); }
+    function localTimeHour() { try { return Number(new Intl.DateTimeFormat('en-GB', { hour: '2-digit', hour12: false, timeZone: 'Asia/Jakarta' }).format(new Date())) % 24; } catch (e) { return new Date().getHours(); } }
+    function onDuty(person) {
+        const start = Number(String(person.start || '07:00').split(':')[0]);
+        const end = Number(String(person.end || '17:00').split(':')[0]);
+        const hour = localTimeHour();
+        return start < end ? hour >= start && hour < end : (hour >= start || hour < end);
+    }
+    function renderContacts() {
+        const contacts = Array.isArray(guide.contacts) ? guide.contacts : [];
+        const $root = $('#contactCards').empty();
+        contacts.forEach((person, index) => {
+            const active = onDuty(person), phone = String(person.phone || '').replace(/[^+\d]/g, ''), whatsapp = String(person.whatsapp || '').replace(/\D/g, '');
+            const $col = $('<div class="col-lg-6"></div>');
+            const markup = `<article class="contact-card ${active ? 'current' : ''}"><div class="contact-top"><div class="avatar ${index % 2 ? 'alt' : ''}">${safe(String(person.name || '?').substring(0, 1))}</div><div class="contact-person"><strong>${safe(person.name || '—')}</strong><small>${safe(person.start || '—')} – ${safe(person.end || '—')} · ${t(index % 2 ? 'nightShift' : 'dayShift')}</small></div><span class="shift-pill ${active ? 'active' : ''}">${active ? '● ' + t('onDuty') : t('offDuty')}</span></div><div class="contact-divider"></div><div class="contact-blurb">${svg('clock')}<span>${active ? t('onDutyTeam') : t('scheduledTeam')}</span></div><div class="contact-actions"><a class="contact-btn call-btn" ${phone ? 'href="tel:' + safe(phone) + '"' : 'href="#" data-unconfigured="true"'}>${svg('phone')}${t('call')}</a><a class="contact-btn whatsapp" ${whatsapp ? 'href="https://wa.me/' + safe(whatsapp) + '" target="_blank" rel="noopener noreferrer"' : 'href="#" data-unconfigured="true"'}>${svg('message')}${t('whatsapp')}</a></div></article>`;
+            $col.html(markup).appendTo($root);
+        });
+    }
+    function renderMeals() {
+        const meals = Array.isArray(guide.meals) ? guide.meals : [];
+        $('#mealList').empty();
+        meals.forEach((item, index) => {
+            const name = t(item.key || 'breakfast');
+            const description = t((item.key || 'breakfast') + 'Desc');
+            const formatted = (item.approximate ? t('usually') + ' ' : '') + (item.time || '—');
+            const markup = `<div class="meal-item"><div class="meal-icon">${svg(index ? 'clock' : 'sun')}</div><div class="meal-info"><strong>${safe(name)}</strong><small>${safe(description)}</small></div><span class="meal-time">${safe(formatted)}</span></div>`;
+            $('#mealList').append(markup);
+        });
+    }
+    function renderEmergency() {
+        $('#emergencyList').empty();
+        const emergencies = Array.isArray(guide.emergency) ? guide.emergency : [];
+        emergencies.forEach(item => {
+            const display = safe(item.number || '—');
+            const dial = String(item.dial || item.number || '').replace(/[^\d+]/g, '');
+            const markup = `<div class="col-6"><a class="emergency-item" href="${dial ? 'tel:' + safe(dial) : '#'}"><span><strong>${display}</strong><small>${safe(t(item.key))}</small></span>${svg('arrow')}</a></div>`;
+            $('#emergencyList').append(markup);
+        });
+    }
+    function renderHospital() {
+        const hospital = guide.hospital || {};
+        $('#hospitalName').text(hospital.name || '—');
+        $('#hospitalAddress').text(hospital.address || '—');
+        const phone = String(hospital.phone || '').replace(/[^+\d]/g, '');
+        $('#hospitalPhone').attr('href', phone ? 'tel:' + phone : '#').attr('data-unconfigured', phone ? 'false' : 'true');
+        const q = [hospital.name || '', hospital.address || ''].filter(Boolean).join(', ');
+        $('#hospitalMap').attr('href', 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q));
+    }
+    function renderWifi() {
+        const wifi = guide.wifi || {};
+        $('#wifiSsid').text(wifi.ssid || t('networkUnknown'));
+        $('#wifiPassword').text(visiblePassword ? (wifi.password || '—') : '••••••••');
+        $('#togglePassword').attr('aria-label', visiblePassword ? t('hidePassword') : t('showPassword')).attr('title', visiblePassword ? t('hidePassword') : t('showPassword')).html(svg(visiblePassword ? 'eye-off' : 'eye'));
+    }
+    function applyLanguage(next) {
+        lang = next === 'id' ? 'id' : 'en';
+        try { localStorage.setItem('villa-guide-lang', lang); } catch (e) { }
+        $('html').attr('lang', lang);
+        $('.lang-btn').each(function () { const active = $(this).data('lang') === lang; $(this).toggleClass('active', active).attr('aria-pressed', String(active)); });
+        $('[data-i18n]').each(function () { const key = $(this).attr('data-i18n'); if (key === 'heroTitle' || key === 'rulesBody') { $(this).html(t(key)); } else { $(this).text(t(key)); } });
+        renderContacts(); renderMeals(); renderEmergency(); renderWifi(); renderHospital();
+    }
+    function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+        return new Promise((resolve, reject) => {
+            const $tmp = $('<textarea>').val(text).css({ position: 'fixed', top: '-1000px', opacity: 0 }).appendTo('body');
+            $tmp[0].focus(); $tmp[0].select(); let result = false;
+            try { result = document.execCommand('copy'); } catch (e) { }
+            $tmp.remove(); result ? resolve() : reject(new Error('Could not copy'));
+        });
+    }
+    $(function () {
+        $('#footerYear').text(new Date().getFullYear());
+        applyLanguage(lang);
+        $('.lang-btn').on('click', function () { applyLanguage($(this).data('lang')); });
+        $('#togglePassword').on('click', function () { visiblePassword = !visiblePassword; renderWifi(); });
+        $('#copyWifi').on('click', function () { const pass = guide.wifi && guide.wifi.password; if (!pass) { showToast(t('networkUnknown')); return; } copyText(pass).then(() => showToast(t('copied'))).catch(() => { visiblePassword = true; renderWifi(); showToast(t('copyFailed')); }); });
+        $(document).on('click', '[data-unconfigured="true"]', function (e) { e.preventDefault(); showToast(t('phoneMissing')); });
+        $('.mobile-bottom-nav a').on('click', function () { $('.mobile-bottom-nav a').removeClass('active'); $(this).addClass('active'); });
+        setInterval(renderContacts, 60000);
+    });
+})(jQuery);

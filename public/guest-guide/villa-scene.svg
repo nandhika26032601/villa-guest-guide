@@ -1,0 +1,49 @@
+<svg viewBox="0 0 720 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Decorative tropical villa illustration">
+ <defs>
+  <linearGradient id="sky" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#e6eee0"/><stop offset="1" stop-color="#c6dbce"/></linearGradient>
+  <linearGradient id="pool" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#8ebcb0"/><stop offset="1" stop-color="#457b78"/></linearGradient>
+  <linearGradient id="face" x1="0" x2="1"><stop stop-color="#f6e7cb"/><stop offset="1" stop-color="#e8d2b1"/></linearGradient>
+  <clipPath id="rclip"><rect x="0" y="0" width="720" height="560" rx="28"/></clipPath>
+ </defs>
+ <g clip-path="url(#rclip)">
+  <rect width="720" height="560" fill="url(#sky)"/>
+  <circle cx="560" cy="120" r="64" fill="#fff4d9" opacity=".83"/>
+  <path d="M0 316C130 257 230 286 335 319c128 39 263-39 385-18v259H0z" fill="#afc9af"/>
+  <path d="M0 356c168-42 273 1 382-5 124-7 237-30 338-4v213H0z" fill="#8eae94"/>
+  <path d="M0 448c190-63 309-3 442-14 105-9 184-10 278 0v126H0z" fill="#718e76"/>
+  <path d="M138 274l165-83 221 72-158 55z" fill="#4f6356"/>
+  <path d="M168 274h321v167H168z" fill="url(#face)"/>
+  <path d="M162 262l166-68 178 61-21 23-161-55-136 66z" fill="#4d675b"/>
+  <path d="M166 281h324v15H166z" fill="#e1cbae"/>
+  <rect x="214" y="323" width="86" height="118" rx="42" fill="#5e8076"/>
+  <rect x="224" y="333" width="66" height="109" rx="32" fill="#203c3c"/>
+  <path d="M231 370h52" stroke="#8db8aa" stroke-width="3"/>
+  <rect x="331" y="310" width="99" height="132" rx="49" fill="#608578"/>
+  <rect x="341" y="321" width="79" height="121" rx="38" fill="#25494a"/>
+  <path d="M380 322v120" stroke="#96b9a9" stroke-width="4"/>
+  <path d="M343 374h75" stroke="#96b9a9" stroke-width="4"/>
+  <path d="M154 445h370l76 29H98z" fill="#ddcaa8"/>
+  <path d="M20 478c174-19 322 1 490-4 61-2 132-1 210 11v75H0z" fill="url(#pool)"/>
+  <path d="M25 512c124-8 240 1 358-5 129-6 231-1 314 10" fill="none" stroke="#d9f3e6" stroke-width="3" opacity=".5"/>
+  <path d="M80 534c132-11 255 5 353-3" fill="none" stroke="#d9f3e6" stroke-width="3" opacity=".43"/>
+  <g stroke="#4f705a" stroke-linecap="round" fill="none">
+   <path d="M72 470Q90 293 49 170" stroke-width="14"/>
+   <path d="M53 181Q23 117-47 120M55 174Q26 116 65 69M55 177Q100 113 155 134M55 174Q104 154 168 190M52 176Q3 169-44 214" stroke-width="10"/>
+   <path d="M603 473Q591 315 641 208" stroke-width="11"/>
+   <path d="M639 209q-44-65-111-58M644 208q-8-83 43-122M646 211q51-65 107-42M643 210q62 4 92 61M638 214q-53-10-92 31" stroke-width="10"/>
+  </g>
+  <g fill="#5f8767" opacity=".92">
+   <path d="M47 178Q-16 113-54 117q63-13 101 61z"/>
+   <path d="M54 171Q23 98 67 67q17 52-13 104z"/>
+   <path d="M57 177q50-63 109-45-51 14-109 45z"/>
+   <path d="M57 184q70-40 123 12-65-13-123-12z"/>
+   <path d="M45 184q-52-22-95 43 49-13 95-43z"/>
+   <path d="M641 205q-35-70-111-56 47 17 111 56z"/>
+   <path d="M645 207q-4-87 46-122 3 64-46 122z"/>
+   <path d="M646 211q45-67 113-44-43 11-113 44z"/>
+   <path d="M645 212q59-5 92 62-44-30-92-62z"/>
+  </g>
+  <g fill="#4f7359"><path d="M533 451q0-65 22-91 1 56-22 91z"/><path d="M535 450q-28-40-26-74 35 29 26 74z"/><path d="M535 449q31-45 52-47-5 39-52 47z"/></g>
+  <path d="M0 557h720" stroke="#e0f1dc" stroke-width="5"/>
+ </g>
+</svg>

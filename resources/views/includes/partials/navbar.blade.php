@@ -3,7 +3,7 @@
  @endcan
  @if (session('mode') == 'user')
      @can('MenuLabel')
-         <x-layout.navbar :mode="'single'" :name="__('global.label')" :here="$page == 'label' ? 'active' : ''" :route="route('label.index', ['locale' => app()->getLocale()])" />
+         <x-layout.navbar :mode="'single'" :name="__('global.label')" :here="$page == 'label' ? 'active' : ''" :route="'#'" />
      @endcan
  @endif
  @if (session('mode') == 'admin')
