@@ -1,0 +1,37 @@
+<?php
+
+namespace App\View\Components\Layout;
+
+use Closure;
+use Illuminate\Contracts\View\View;
+use Illuminate\View\Component;
+
+class Button extends Component
+{
+    public $class;
+    public $id;
+    public $onclick;
+    public $icon;
+    public $name;
+    public $type;
+    /**
+     * Create a new component instance.
+     */
+    public function __construct($class, $id, $onclick, $name, $icon = '', $type = 'button')
+    {
+        $this->class = $class;
+        $this->id = $id;
+        $this->onclick = $onclick;
+        $this->name = $name;
+        $this->icon = $icon;
+        $this->type = $type;
+    }
+
+    /**
+     * Get the view / contents that represent the component.
+     */
+    public function render(): View|Closure|string
+    {
+        return view('components.layout.button');
+    }
+}
