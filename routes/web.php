@@ -20,12 +20,21 @@ use Illuminate\Support\Facades\Session;
 
 Route::get('/', [HomeController::class, 'index'])
     ->name('home');
+Route::get('/home', [HomeController::class, 'home'])
+    ->name('home.index');
+
+Route::get(
+    '/guest-guide/contacts',
+    [HomeController::class, 'contacts']
+)->name('guest-guide.contacts');
 
 require __DIR__ . '/auth.php';
 
 Route::middleware([
     'auth',
     'has.role',
+    'setlocale'
+
 ])
     ->group(
         function () {
@@ -49,25 +58,16 @@ Route::middleware([
                     });
                 });
 
-                // master
-                Route::middleware('permission:' . PermissionHelper::MenuDataMasterText)->group(function () {
-                    require __DIR__ . '/master/supplier.php';
-                    require __DIR__ . '/master/customer.php';
-                    require __DIR__ . '/master/item.php';
-                    require __DIR__ . '/master/bom.php';
-                });
-
                 // tools
                 Route::middleware('permission:' . PermissionHelper::MenuUserManagementText)->group(function () {
                     require __DIR__ . '/tools/tool.php';
                 });
 
-                Route::as('reference.')->group(function () {
-                    require __DIR__ . '/reference/country.php';
-                    require __DIR__ . '/reference/account.php';
-                    require __DIR__ . '/reference/category.php';
-                    require __DIR__ . '/reference/unit.php';
-                    require __DIR__ . '/reference/reference.php';
+                // villa manager
+                Route::middleware('permission:' . PermissionHelper::MenuVillaManagerText)->group(function () {
+                    require __DIR__ . '/villa-manager/villa-manager.php';
+                    require __DIR__ . '/villa-manager/villa-wifis.php';
+                    require __DIR__ . '/villa-manager/meal.php';
                 });
             });
         }

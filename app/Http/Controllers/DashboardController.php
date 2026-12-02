@@ -14,6 +14,11 @@ class DashboardController extends Controller
         $title = 'USER ' . strtoupper(__('global.dashboard'));
         $mode = session('mode', 'user'); // default user
 
+        // dd(
+        //     auth()->user()->getAllPermissions()->pluck('name'),
+        //     auth()->user()->can('MenuFindingReview'),
+        //     auth()->user()->hasPermissionTo('MenuFindingReview')
+        // );
         if ($mode === 'admin' && !auth()->user()->hasRole(RoleHelper::Administrator)) {
             abort(403);
         }

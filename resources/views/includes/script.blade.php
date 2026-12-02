@@ -163,6 +163,28 @@
     DataTable.type('num-fmt', 'className', ' ');
     DataTable.type('date', 'className', ' ');
 
+    function confirmAlert(options = {}) {
+        const defaultOptions = {
+            title: "{{ __('global.confirmation') }}",
+            text: "{{ __('global.confirm-save-message') }}",
+            icon: 'question',
+            showCancelButton: true,
+            confirmButtonText: "{{ __('global.yes') }}",
+            cancelButtonText: "{{ __('global.cancel') }}",
+            buttonsStyling: false,
+            reverseButtons: true,
+            allowOutsideClick: false,
+            customClass: {
+                confirmButton: 'btn btn-primary',
+                cancelButton: 'btn btn-light'
+            }
+        };
+
+        const config = $.extend(true, {}, defaultOptions, options);
+
+        return Swal.fire(config).then(result => result.isConfirmed);
+    }
+
     function sendAjax(modal, options) {
         const defaultOptions = {
             url: '', // URL endpoint

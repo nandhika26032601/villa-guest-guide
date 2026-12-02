@@ -21,10 +21,6 @@ class RoleSeeder extends Seeder
     {
         $data = [
             ['name' => RoleHelper::AdministratorText, 'description' => RoleHelper::AdministratorText],
-            ['name' => RoleHelper::Merchandiser, 'description' => RoleHelper::MerchandiserText],
-            ['name' => RoleHelper::Purchase, 'description' => RoleHelper::Purchase],
-            ['name' => RoleHelper::Warehouse, 'description' => RoleHelper::Warehouse],
-            ['name' => RoleHelper::Exim, 'description' => RoleHelper::Exim],
         ];
 
         foreach ($data as $key => $v) {

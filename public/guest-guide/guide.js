@@ -1,6 +1,7 @@
 (function ($) {
     'use strict';
-    const guide = window.VILLA_GUIDE_CONFIG || {};
+    const guide = window.VILLA_GUIDE_DATA || {};
+
     const lexicon = {
         en: {
             navEssentials: 'Essentials', navAssistance: 'Assistance', navSafety: 'Safety', navExplore: 'Explore', needHelp: 'Need help?',
@@ -13,7 +14,12 @@
             sectionThree: '03 / PEACE OF MIND', safetyTitle: "You're in good hands.", safetySubtitle: 'Important information, easy to find whenever you need it.', emergencyTitle: 'Emergency numbers', emergencySubtitle: 'Tap a number to call from your phone.', general: 'General', police: 'Police', ambulance: 'Ambulance', fire: 'Fire', nearestHospital: 'NEAREST HOSPITAL', callHospital: 'Call hospital', viewMap: 'View map', emergencyNote: 'For urgent assistance, contact emergency services first.',
             sectionFour: '04 / GOOD TO KNOW', moreTitle: 'More about your stay.', moreSubtitle: 'Helpful details and a few simple house guidelines.', rulesTitle: 'House rules', rulesBody: '<strong>No smoking inside the rooms.</strong> Outdoor smoking is permitted; please use an ashtray and extinguish cigarettes fully.', rulesPending: 'Quiet hours and visitor rules will be added soon.', stayBasicsTitle: 'Stay basics', comingSoon: 'COMING SOON', stayBasicsBody: 'Check-in, check-out, housekeeping, air conditioning, TV, hot water and safe box.', poolTitle: 'Pool, safety & evacuation', poolBody: 'Pool hours, evacuation routes, assembly point, first-aid kit and fire extinguisher details.', aroundTitle: 'Around Jepara', aroundBody: 'Restaurants, shops, pharmacies, ATMs, activities and transportation recommendations.', checkoutTitle: 'Until next time.', checkoutBody: 'Check-out instructions and a way to leave feedback will be available soon. We hope you enjoy every moment of your stay.',
             footerMessage: 'Made for an easier, warmer stay in Jepara.', backToTop: 'Back to top', footerDisclaimer: 'Guest information · English / Bahasa Indonesia', mobileHome: 'Home', mobileHelp: 'Help', mobileSafety: 'Safety',
-            onDuty: 'On duty now', offDuty: 'Next shift', onDutyTeam: 'Available to assist you', scheduledTeam: 'Here for your next shift', call: 'Call', whatsapp: 'WhatsApp', dayShift: 'Day shift', nightShift: 'Night shift', phoneMissing: 'Contact number has not been configured yet.', copied: 'Wi-Fi password copied!', copyFailed: 'Could not copy automatically. Please select the password.', networkUnknown: 'Wi-Fi is not configured',
+            onDuty: 'On duty now', call: 'Call', whatsapp: 'WhatsApp', phoneMissing: 'Contact number has not been configured yet.', copied: 'Wi-Fi password copied!', copyFailed: 'Could not copy automatically. Please select the password.', networkUnknown: 'Wi-Fi is not configured',
+            offDuty: 'Off duty', onLeave: 'On leave', unavailable: 'Unavailable', inactive: 'Inactive', onDutyTeam: 'Available to assist you', scheduledTeam: 'Available during scheduled working hours',
+            onLeaveTeam: 'Currently on leave', unavailableTeam: 'Currently unavailable', noWorkingShift: 'No working schedule', dayShift: 'Day shift', nightShift: 'Night shift',
+            workingDays: [
+                'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'
+            ], everyDay: 'Every day',
         },
         id: {
             navEssentials: 'Kebutuhan utama', navAssistance: 'Bantuan', navSafety: 'Keamanan', navExplore: 'Informasi', needHelp: 'Butuh bantuan?',
@@ -26,46 +32,213 @@
             sectionThree: '03 / KEAMANAN & KENYAMANAN', safetyTitle: 'Keamanan Anda prioritas kami.', safetySubtitle: 'Informasi penting yang mudah ditemukan saat dibutuhkan.', emergencyTitle: 'Nomor darurat', emergencySubtitle: 'Ketuk nomor untuk menelepon melalui ponsel.', general: 'Darurat umum', police: 'Polisi', ambulance: 'Ambulans', fire: 'Pemadam kebakaran', nearestHospital: 'RUMAH SAKIT TERDEKAT', callHospital: 'Hubungi RS', viewMap: 'Lihat peta', emergencyNote: 'Untuk kondisi darurat, hubungi layanan darurat terlebih dahulu.',
             sectionFour: '04 / PANDUAN MENGINAP', moreTitle: 'Lebih banyak hal penting.', moreSubtitle: 'Beragam informasi dan aturan sederhana selama menginap.', rulesTitle: 'Peraturan villa', rulesBody: '<strong>Dilarang merokok di dalam kamar.</strong> Merokok diperbolehkan di luar ruangan; gunakan asbak dan pastikan rokok benar-benar padam.', rulesPending: 'Ketentuan jam tenang dan tamu akan ditambahkan.', stayBasicsTitle: 'Informasi menginap', comingSoon: 'SEGERA HADIR', stayBasicsBody: 'Check-in, check-out, kebersihan, AC, TV, air panas, dan brankas.', poolTitle: 'Kolam, keselamatan & evakuasi', poolBody: 'Jam kolam renang, rute evakuasi, titik kumpul, P3K, dan alat pemadam kebakaran.', aroundTitle: 'Seputar Jepara', aroundBody: 'Rekomendasi restoran, toko, apotek, ATM, wisata, dan transportasi.', checkoutTitle: 'Sampai jumpa lagi.', checkoutBody: 'Panduan check-out dan formulir masukan segera tersedia. Semoga pengalaman menginap Anda menyenangkan.',
             footerMessage: 'Dibuat agar pengalaman menginap di Jepara lebih mudah dan hangat.', backToTop: 'Kembali ke atas', footerDisclaimer: 'Panduan tamu · English / Bahasa Indonesia', mobileHome: 'Beranda', mobileHelp: 'Bantuan', mobileSafety: 'Darurat',
-            onDuty: 'Sedang bertugas', offDuty: 'Shift berikutnya', onDutyTeam: 'Siap membantu Anda', scheduledTeam: 'Bertugas pada shift berikutnya', call: 'Telepon', whatsapp: 'WhatsApp', dayShift: 'Shift pagi', nightShift: 'Shift malam', phoneMissing: 'Nomor kontak belum dikonfigurasi.', copied: 'Kata sandi Wi-Fi berhasil disalin!', copyFailed: 'Tidak bisa menyalin otomatis. Silakan pilih kata sandi.', networkUnknown: 'Wi-Fi belum dikonfigurasi'
+            onDutyTeam: 'Siap membantu Anda', scheduledTeam: 'Bertugas pada shift berikutnya', call: 'Telepon', whatsapp: 'WhatsApp', dayShift: 'Shift pagi', nightShift: 'Shift malam', phoneMissing: 'Nomor kontak belum dikonfigurasi.', copied: 'Kata sandi Wi-Fi berhasil disalin!', copyFailed: 'Tidak bisa menyalin otomatis. Silakan pilih kata sandi.', networkUnknown: 'Wi-Fi belum dikonfigurasi',
+            onDuty: 'Sedang bertugas', offDuty: 'Di luar jam kerja', onLeave: 'Sedang cuti', unavailable: 'Tidak tersedia', inactive: 'Tidak aktif',
+            onDutyTeam: 'Siap membantu Anda', scheduledTeam: 'Tersedia sesuai jadwal kerja', onLeaveTeam: 'Saat ini sedang cuti', unavailableTeam: 'Saat ini tidak tersedia',
+            noWorkingShift: 'Belum ada jadwal kerja', noContacts: 'Tidak ada pengelola villa yang tersedia.', dayShift: 'Shift siang', nightShift: 'Shift malam',
+            workingDays: [
+                'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'
+            ],
+            everyDay: 'Setiap hari',
         }
     };
 
     let lang = 'en';
     try { lang = localStorage.getItem('villa-guide-lang') === 'id' ? 'id' : 'en'; } catch (e) { }
     let visiblePassword = false;
+    let refreshingContacts = false;
     let toastTimer;
     function t(key) { return (lexicon[lang] && lexicon[lang][key]) || lexicon.en[key] || key; }
     function safe(value) { return String(value == null ? '' : value).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch])); }
     function svg(name) { return '<svg class="icon" aria-hidden="true"><use href="#i-' + name + '"/></svg>'; }
     function showToast(message) { clearTimeout(toastTimer); $('#toastText').text(message); $('#actionToast').addClass('show'); toastTimer = setTimeout(() => $('#actionToast').removeClass('show'), 3000); }
-    function localTimeHour() { try { return Number(new Intl.DateTimeFormat('en-GB', { hour: '2-digit', hour12: false, timeZone: 'Asia/Jakarta' }).format(new Date())) % 24; } catch (e) { return new Date().getHours(); } }
     function onDuty(person) {
-        const start = Number(String(person.start || '07:00').split(':')[0]);
-        const end = Number(String(person.end || '17:00').split(':')[0]);
-        const hour = localTimeHour();
-        return start < end ? hour >= start && hour < end : (hour >= start || hour < end);
+        return person.status === 'ON_DUTY';
+    }
+    function getContactStatus(person) {
+        const statuses = {
+            ON_DUTY: {
+                label: 'onDuty',
+                description: 'onDutyTeam',
+                className: 'active',
+                active: true
+            },
+            OFF_DUTY: {
+                label: 'offDuty',
+                description: 'scheduledTeam',
+                className: 'off-duty',
+                active: false
+            },
+            ON_LEAVE: {
+                label: 'onLeave',
+                description: 'onLeaveTeam',
+                className: 'on-leave',
+                active: false
+            },
+            UNAVAILABLE: {
+                label: 'unavailable',
+                description: 'unavailableTeam',
+                className: 'unavailable',
+                active: false
+            },
+            INACTIVE: {
+                label: 'inactive',
+                description: 'unavailableTeam',
+                className: 'inactive',
+                active: false
+            }
+        };
+
+        return statuses[person.status] ?? statuses.UNAVAILABLE;
     }
     function renderContacts() {
-        const contacts = Array.isArray(guide.contacts) ? guide.contacts : [];
+        const contacts = Array.isArray(guide.contacts)
+            ? guide.contacts
+            : [];
+
         const $root = $('#contactCards').empty();
+
+        if (!contacts.length) {
+            $root.html(`
+            <div class="col-12 text-center text-muted py-5">
+                ${safe(t('noContacts'))}
+            </div>
+        `);
+
+            return;
+        }
+
         contacts.forEach((person, index) => {
-            const active = onDuty(person), phone = String(person.phone || '').replace(/[^+\d]/g, ''), whatsapp = String(person.whatsapp || '').replace(/\D/g, '');
+
+            const status = getContactStatus(person);
+
+            const phone = String(person.phone || '')
+                .replace(/[^+\d]/g, '');
+
+            const whatsapp = String(person.whatsapp || '')
+                .replace(/\D/g, '');
+
+            const initials = person.initials ||
+                String(person.name || '?').substring(0, 1);
+
             const $col = $('<div class="col-lg-6"></div>');
-            const markup = `<article class="contact-card ${active ? 'current' : ''}"><div class="contact-top"><div class="avatar ${index % 2 ? 'alt' : ''}">${safe(String(person.name || '?').substring(0, 1))}</div><div class="contact-person"><strong>${safe(person.name || '—')}</strong><small>${safe(person.start || '—')} – ${safe(person.end || '—')} · ${t(index % 2 ? 'nightShift' : 'dayShift')}</small></div><span class="shift-pill ${active ? 'active' : ''}">${active ? '● ' + t('onDuty') : t('offDuty')}</span></div><div class="contact-divider"></div><div class="contact-blurb">${svg('clock')}<span>${active ? t('onDutyTeam') : t('scheduledTeam')}</span></div><div class="contact-actions"><a class="contact-btn call-btn" ${phone ? 'href="tel:' + safe(phone) + '"' : 'href="#" data-unconfigured="true"'}>${svg('phone')}${t('call')}</a><a class="contact-btn whatsapp" ${whatsapp ? 'href="https://wa.me/' + safe(whatsapp) + '" target="_blank" rel="noopener noreferrer"' : 'href="#" data-unconfigured="true"'}>${svg('message')}${t('whatsapp')}</a></div></article>`;
+
+            const markup = `
+            <article class="contact-card ${status.active ? 'current' : ''}">
+
+                <div class="contact-top">
+
+                    <div class="avatar ${index % 2 ? 'alt' : ''}">
+                        ${safe(initials)}
+                    </div>
+
+                    <div class="contact-person">
+
+                        <strong>
+                            ${safe(person.name || '—')}
+                        </strong>
+
+                        <small>
+                            ${safe(person.position || 'Villa Manager')}
+                        </small>
+
+                        ${getContactWorkingHours(person)}
+
+                    </div>
+
+                    <span class="shift-pill ${status.className}">
+                        ${status.active ? '● ' : ''}
+                        ${safe(t(status.label))}
+                    </span>
+
+                </div>
+
+                <div class="contact-divider"></div>
+
+                <div class="contact-blurb">
+                    ${svg('clock')}
+
+                    <span>
+                        ${safe(t(status.description))}
+                    </span>
+                </div>
+
+                <div class="contact-actions">
+
+                    <a class="contact-btn call-btn"
+                        ${phone
+                    ? 'href="tel:' + safe(phone) + '"'
+                    : 'href="#" data-unconfigured="true"'}>
+
+                        ${svg('phone')}
+                        ${safe(t('call'))}
+
+                    </a>
+
+                    <a class="contact-btn whatsapp"
+                        ${whatsapp
+                    ? 'href="https://wa.me/' + safe(whatsapp) + '" target="_blank" rel="noopener noreferrer"'
+                    : 'href="#" data-unconfigured="true"'}>
+
+                        ${svg('message')}
+                        ${safe(t('whatsapp'))}
+
+                    </a>
+
+                </div>
+
+            </article>
+        `;
+
             $col.html(markup).appendTo($root);
         });
     }
+
     function renderMeals() {
-        const meals = Array.isArray(guide.meals) ? guide.meals : [];
-        $('#mealList').empty();
+        const meals = Array.isArray(guide.meals)
+            ? guide.meals
+            : [];
+
+        const $list = $('#mealList').empty();
+
         meals.forEach((item, index) => {
-            const name = t(item.key || 'breakfast');
-            const description = t((item.key || 'breakfast') + 'Desc');
-            const formatted = (item.approximate ? t('usually') + ' ' : '') + (item.time || '—');
-            const markup = `<div class="meal-item"><div class="meal-icon">${svg(index ? 'clock' : 'sun')}</div><div class="meal-info"><strong>${safe(name)}</strong><small>${safe(description)}</small></div><span class="meal-time">${safe(formatted)}</span></div>`;
-            $('#mealList').append(markup);
+            const locale = lang === 'id' ? 'id' : 'en';
+
+            const name =
+                item.name?.[locale] ||
+                item.name?.en ||
+                t(item.key || 'breakfast');
+
+            const description =
+                item.description?.[locale] ||
+                item.description?.en ||
+                t((item.key || 'breakfast') + 'Desc');
+
+            const formatted =
+                (item.approximate ? t('usually') + ' ' : '') +
+                (item.time || '—');
+
+            const markup = `
+            <div class="meal-item">
+                <div class="meal-icon">
+                    ${svg(index ? 'clock' : 'sun')}
+                </div>
+
+                <div class="meal-info">
+                    <strong>${safe(name)}</strong>
+                    <small>${safe(description)}</small>
+                </div>
+
+                <span class="meal-time">
+                    ${safe(formatted)}
+                </span>
+            </div>
+        `;
+
+            $list.append(markup);
         });
     }
+
     function renderEmergency() {
         $('#emergencyList').empty();
         const emergencies = Array.isArray(guide.emergency) ? guide.emergency : [];
@@ -108,6 +281,78 @@
             $tmp.remove(); result ? resolve() : reject(new Error('Could not copy'));
         });
     }
+    function getContactWorkingHours(person) {
+        const shifts = Array.isArray(person.shifts)
+            ? person.shifts
+            : [];
+
+        if (!shifts.length) {
+            return safe(t('noWorkingShift'));
+        }
+
+        const dayLabels = lexicon[lang].workingDays;
+
+        return shifts.map(shift => {
+            const start = String(shift.start_time || '').substring(0, 5);
+            const end = String(shift.end_time || '').substring(0, 5);
+
+            const days = [...new Set(
+                (shift.days || []).map(Number)
+            )]
+                .filter(day => day >= 1 && day <= 7)
+                .sort((a, b) => a - b);
+
+            const workingDays = days.length === 7
+                ? t('everyDay')
+                : days.map(day => dayLabels[day - 1]).join(', ');
+
+            return `
+            <div class="contact-working-shift">
+                <span>
+                    ${safe(start)} – ${safe(end)}
+                </span>
+
+                <span class="working-days">
+                    · ${safe(workingDays)}
+                </span>
+            </div>
+        `;
+        }).join('');
+    }
+
+    function refreshContacts() {
+        const url = window.VILLA_GUIDE_ROUTES?.contacts;
+
+        if (!url || refreshingContacts) return;
+
+        refreshingContacts = true;
+
+        $.ajax({
+            url: url,
+            type: 'GET',
+            dataType: 'json',
+            cache: false,
+
+            success: function (response) {
+                if (Array.isArray(response.contacts)) {
+                    guide.contacts = response.contacts;
+
+                    renderContacts();
+                }
+            },
+
+            error: function (xhr) {
+                console.error(
+                    'Failed to refresh villa manager contacts.',
+                    xhr.status
+                );
+            },
+
+            complete: function () {
+                refreshingContacts = false;
+            }
+        });
+    }
     $(function () {
         $('#footerYear').text(new Date().getFullYear());
         applyLanguage(lang);
@@ -116,6 +361,11 @@
         $('#copyWifi').on('click', function () { const pass = guide.wifi && guide.wifi.password; if (!pass) { showToast(t('networkUnknown')); return; } copyText(pass).then(() => showToast(t('copied'))).catch(() => { visiblePassword = true; renderWifi(); showToast(t('copyFailed')); }); });
         $(document).on('click', '[data-unconfigured="true"]', function (e) { e.preventDefault(); showToast(t('phoneMissing')); });
         $('.mobile-bottom-nav a').on('click', function () { $('.mobile-bottom-nav a').removeClass('active'); $(this).addClass('active'); });
-        setInterval(renderContacts, 60000);
+        setInterval(refreshContacts, 60000);
+    });
+    document.addEventListener('visibilitychange', function () {
+        if (!document.hidden) {
+            refreshContacts();
+        }
     });
 })(jQuery);

@@ -6,10 +6,10 @@ use App\Models\Label\Label;
 use App\Models\Label\LabelDocument;
 use App\Models\Master\Category;
 use App\Models\Master\PoStatus;
-use App\Observers\Label\LabelDocumentObserver;
-use App\Observers\Label\LabelObserver;
-use App\Observers\Master\CategoryObserver;
-use App\Observers\Master\PoStatusObserver;
+use App\Models\VillaManager\VillaManager;
+use App\Models\VillaManager\VillaMeal;
+use App\Models\VillaManager\VillaWifi;
+use App\Observers\VillaManager\{VillaManagerObserver, VillaMealObserver, VillaWifiObserver};
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -25,5 +25,10 @@ class AppServiceProvider extends ServiceProvider
     /**
      * Bootstrap any application services.
      */
-    public function boot(): void {}
+    public function boot(): void
+    {
+        VillaManager::observe(VillaManagerObserver::class);
+        VillaWifi::observe(VillaWifiObserver::class);
+        VillaMeal::observe(VillaMealObserver::class);
+    }
 }

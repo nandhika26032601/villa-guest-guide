@@ -12,12 +12,22 @@ function validateForm(form) {
 
             let attrStatus;
 
+            // if (attrType === "checkbox") {
+            //     attrStatus = document.getElementById(attrId).checked;
+            // } else if (attrType === "file") {
+            //     attrStatus = document.getElementById(attrId).files.length;
+            // } else {
+            //     attrStatus = document.getElementById(attrId).value;
+            // }
+
+            const element = this;
+
             if (attrType === "checkbox") {
-                attrStatus = document.getElementById(attrId).checked;
+                attrStatus = element.checked;
             } else if (attrType === "file") {
-                attrStatus = document.getElementById(attrId).files.length;
+                attrStatus = element.files?.length ?? 0;
             } else {
-                attrStatus = document.getElementById(attrId).value;
+                attrStatus = element.value;
             }
 
             if (!attrStatus) {

@@ -4,10 +4,7 @@ return [
     // Guest-facing data, extracted from the supplied Villa Guest Guide PDF.
     // Replace null contact numbers with approved real numbers before publishing.
     'wifi' => ['ssid' => 'URECEL INDONESIA', 'password' => 'urecel123'],
-    'contacts' => [
-        ['name' => 'Arifin', 'start' => '07:00', 'end' => '17:00', 'phone' => null, 'whatsapp' => null],
-        ['name' => 'Mooira', 'start' => '17:00', 'end' => '07:00', 'phone' => null, 'whatsapp' => null],
-    ],
+    'contacts' => [],
     'meals' => [
         ['key' => 'breakfast', 'time' => '07:00', 'approximate' => false],
         ['key' => 'lunch', 'time' => '12:00', 'approximate' => true],

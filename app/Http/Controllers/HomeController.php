@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Services\GuestGuideService;
+use App\Services\VillaManager\VillaManagerService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -19,11 +21,11 @@ class HomeController extends Controller
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function index()
+    public function index(GuestGuideService $service)
     {
-        return view('guest-guide.index', [
-            'guide' => config('villa-guest-guide'),
-        ]);
+        $data = $service->getData();
+
+        return view('guest-guide.index', compact('data'));
         // return redirect()->route('dashboard', ['locale' => app()->getLocale()]);
     }
 
@@ -34,5 +36,17 @@ class HomeController extends Controller
             'last_locale' => $locale,
         ]);
         return redirect()->route('dashboard', ['locale' => $locale]);
+    }
+
+    public function contacts(VillaManagerService $service)
+    {
+        return response()->json([
+            'contacts' => $service->getContacts(),
+        ])->header('Cache-Control', 'no-store');
+    }
+
+    public function home()
+    {
+        return redirect()->route('dashboard', ['locale' => app()->getLocale()]);
     }
 }

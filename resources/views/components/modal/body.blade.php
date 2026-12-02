@@ -17,9 +17,9 @@
                 style="{{ $upper ? 'text-transform:uppercase' : '' }}" autocomplete="off"
                 attr-validation="{{ $validation }}">
         @elseif ($tipe == 'textarea')
-            <textarea {{ $readonly }} {{ $disable }} required name="{{ $name }}" id="{{ $id }}"
-                style="{{ $upper ? 'text-transform:uppercase' : '' }}" autocomplete="off" class="form-control p-2"
-                rows="{{ $row }}" attr-validation="{{ $validation }}"></textarea>
+            <textarea {{ $readonly }} {{ $disable }} {{ $required }} name="{{ $name }}"
+                id="{{ $id }}" style="{{ $upper ? 'text-transform:uppercase' : '' }}" autocomplete="off"
+                class="form-control p-2" rows="{{ $row }}" attr-validation="{{ $validation }}"></textarea>
         @elseif ($tipe == 'number')
             <input type="number" {{ $disable }} required min="{{ $min }}" max="{{ $max }}"
                 name="{{ $name }}" id="{{ $id }}" class="form-control p-2" autocomplete="off"
