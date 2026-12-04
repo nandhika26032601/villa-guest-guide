@@ -10,7 +10,7 @@
     <title>
         @yield('title')
     </title>
-
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     @include('includes.guest.script')
 </head>
 
