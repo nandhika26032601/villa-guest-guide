@@ -35,6 +35,14 @@ class VillaWifi extends Authenticatable implements Auditable
         'ssid',
     ];
 
+    const CONNECTION_STANDARD = 'standard';
+    const CONNECTION_CAPTIVE_PORTAL = 'captive_portal';
+
+    const CONNECTION_TYPES = [
+        self::CONNECTION_STANDARD,
+        self::CONNECTION_CAPTIVE_PORTAL,
+    ];
+
     protected $hidden = [
         // 'password',
     ];
@@ -43,14 +51,16 @@ class VillaWifi extends Authenticatable implements Auditable
     {
         return VillaWifi::query()
             ->where('is_active', true)
-            ->orderBy('sort_order', 'asc')
-            ->orderBy('id', 'asc')
+            ->orderBy('sort_order')
             ->get()
             ->map(function ($wifi) {
                 return [
-                    'id'       => $wifi->id,
-                    'ssid'     => $wifi->ssid ?? '',
-                    'password' => $wifi->password ?? '',
+                    'id'              => $wifi->id,
+                    'ssid'            => $wifi->ssid,
+                    'password'        => $wifi->password,
+                    'connection_type' => $wifi->connection_type,
+                    'sort_order'      => $wifi->sort_order,
+                    'is_active'       => (bool) $wifi->is_active,
                 ];
             })
             ->values()

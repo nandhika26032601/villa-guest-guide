@@ -105,6 +105,31 @@
                     </div>
                 </div>
 
+                <div class="col-sm-6 mt-4">
+
+                    <label class="form-label required">
+                        {{ __('global.connection-type') }}
+                    </label>
+
+                    <select class="form-select" name="connection_type" id="connection_type" data-control="select2"
+                        data-hide-search="true">
+
+                        <option value="standard">
+                            Standard Wi-Fi
+                        </option>
+
+                        <option value="captive_portal">
+                            Captive Portal
+                        </option>
+
+                    </select>
+
+                    <div class="form-text">
+                        {{ __('global.wifi-connection-type-desc') }}
+                    </div>
+
+                </div>
+
             </div>
         </x-slot:body>
 
@@ -199,6 +224,29 @@
                     container.appendChild(button);
 
                     return container;
+                }
+            },
+            {
+                field: 'connection_type',
+                headerName: '{{ __('global.connection-type') }}',
+                minWidth: 180,
+                filter: 'agTextColumnFilter',
+
+                cellRenderer: function(params) {
+
+                    if (params.value === 'captive_portal') {
+                        return `
+                <span class="badge badge-light-success">
+                    Captive Portal
+                </span>
+            `;
+                    }
+
+                    return `
+            <span class="badge badge-light-primary">
+                Standard Wi-Fi
+            </span>
+        `;
                 }
             },
             {
@@ -377,6 +425,9 @@
             $('#password').val('');
             $('#sort_order').val(0);
             $('#is_active').prop('checked', true);
+            $('#connection_type')
+                .val('standard')
+                .trigger('change');
             $('#crupCustomModal').modal('show');
         }
 
@@ -434,7 +485,9 @@
                     $('#sort_order').val(response.sort_order ?? 0);
 
                     $('#is_active').prop('checked', Number(response.is_active) === 1);
-
+                    $('#connection_type')
+                        .val(response.connection_type ?? 'standard')
+                        .trigger('change');
                     $('#mode').val('edit');
                     $('#crupCustomModal').modal('toggle');
                 },

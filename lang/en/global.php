@@ -221,4 +221,8 @@ return [
     'p-insert-dial-number' => 'Please enter the dial number.',
 
     'nearest-hospital' => 'Nearest Hospital',
+    'connection-type' => 'Connection Type',
+
+    'wifi-connection-type-desc' =>
+    'Select the connection method for this Wi-Fi network.',
 ];

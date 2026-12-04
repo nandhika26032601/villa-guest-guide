@@ -71,6 +71,7 @@ class VillaWifiDatagridService
                 'villa_wifis.created_by',
                 'villa_wifis.created_at',
                 'villa_wifis.updated_at',
+                'villa_wifis.connection_type',
                 'creator.name as created_by_name',
             ])
             ->when($isActive !== null, function ($query) use ($isActive) {
@@ -110,6 +111,7 @@ class VillaWifiDatagridService
             'is_active'         => 'villa_wifis.is_active',
             'sort_order'        => 'villa_wifis.sort_order',
             'created_by'        => 'villa_wifis.created_by',
+            'connection_type' => 'villa_wifis.connection_type',
         ];
     }
 }

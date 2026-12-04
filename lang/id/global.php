@@ -225,4 +225,8 @@ return [
     'p-insert-dial-number' => 'Silakan masukkan nomor panggilan.',
 
     'nearest-hospital' => 'Rumah Sakit Terdekat',
+    'connection-type' => 'Tipe Koneksi',
+
+    'wifi-connection-type-desc' =>
+    'Pilih metode koneksi untuk jaringan Wi-Fi ini.',
 ];

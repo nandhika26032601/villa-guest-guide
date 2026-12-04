@@ -19,7 +19,7 @@
             onLeaveTeam: 'Currently on leave', unavailableTeam: 'Currently unavailable', noWorkingShift: 'No working schedule', dayShift: 'Day shift', nightShift: 'Night shift',
             workingDays: [
                 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'
-            ], everyDay: 'Every day', allDay: 'All day',
+            ], everyDay: 'Every day', allDay: 'All day', connectWifi: "Connect Wi-Fi",
         },
         id: {
             navEssentials: 'Kebutuhan utama', navAssistance: 'Bantuan', navSafety: 'Keamanan', navExplore: 'Informasi', needHelp: 'Butuh bantuan?',
@@ -40,7 +40,7 @@
                 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'
             ],
             everyDay: 'Setiap hari',
-            allDay: 'Sepanjang hari',
+            allDay: 'Sepanjang hari', connectWifi: "Konek Wi-Fi",
         }
     };
 
@@ -457,7 +457,7 @@
         $('html').attr('lang', lang);
         $('.lang-btn').each(function () { const active = $(this).data('lang') === lang; $(this).toggleClass('active', active).attr('aria-pressed', String(active)); });
         $('[data-i18n]').each(function () { const key = $(this).attr('data-i18n'); if (key === 'heroTitle' || key === 'rulesBody') { $(this).html(t(key)); } else { $(this).text(t(key)); } });
-        renderContacts(); renderMeals(); renderEmergency(); renderWifi(); renderHospital(); renderBeverages();
+        renderContacts(); renderMeals(); renderEmergency(); renderWifi(); renderHospital(); renderBeverages(); renderFloatingWifiButton();
     }
     function copyText(text) {
         if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
@@ -540,6 +540,49 @@
             }
         });
     }
+
+    function getActiveWifi() {
+
+        const wifiList = window.VILLA_GUIDE_DATA?.wifi ?? [];
+
+        return Array.isArray(wifiList) ? wifiList : [];
+
+    }
+
+    function renderFloatingWifiButton() {
+
+        const wifi = getFirstActiveWifi();
+        console.log('Rendering floating Wi-Fi button. Active Wi-Fi:', wifi);
+
+        const $button = $('#floatingWifiConnect');
+
+        if (!$button.length) {
+            return;
+        }
+
+        if (!wifi) {
+
+            $button
+                .addClass('d-none')
+                .removeAttr('data-id');
+
+            return;
+
+        }
+
+        $button
+            .attr('data-id', wifi.id)
+            .attr('title', `Connect to ${wifi.ssid}`)
+            .removeClass('d-none');
+
+    }
+
+    function getFirstActiveWifi() {
+
+        return getActiveWifi()[0] ?? null;
+
+    }
+
     $(function () {
         $('#footerYear').text(new Date().getFullYear());
         applyLanguage(lang);
@@ -558,6 +601,7 @@
             }
 
             renderWifi();
+            renderFloatingWifiButton();
         });
 
         $('#wifiList').on('click', '.copy-wifi-password', async function () {
@@ -590,5 +634,111 @@
         }
     });
 
+
+    function connectWifi(wifiId = null) {
+        console.log('connectWifi', wifiId);
+
+        const wifiList = getActiveWifi();
+
+        const wifi = wifiId ?
+            wifiList.find(item =>
+                String(item.id) === String(wifiId)
+            ) :
+            wifiList[0];
+
+        if (!wifi) {
+            console.warn('Wi-Fi network is unavailable.');
+            return;
+        }
+
+        /*
+         * Standard Wi-Fi:
+         * Browser tidak bisa melakukan join SSID otomatis.
+         */
+        if (wifi.connection_type !== 'captive_portal') {
+
+            showWifiConnectionModal(wifi);
+
+            return;
+        }
+
+        /*
+         * Captive Portal Aruba
+         */
+        const form = document.getElementById('wifiConnectForm');
+
+        if (!form || !window.WIFI_CONNECT_URL) {
+            console.error('Wi-Fi configuration is unavailable.');
+            return;
+        }
+
+        const url = window.WIFI_CONNECT_URL.replace(
+            '__ID__',
+            encodeURIComponent(wifi.id)
+        );
+
+        form.action = url;
+
+        form.requestSubmit();
+    }
+
+    function showWifiConnectionModal(wifi) {
+
+        if (!wifi) {
+            return;
+        }
+
+        $('#modalWifiSsid').val(wifi.ssid ?? '');
+        $('#modalWifiPassword').val(wifi.password ?? '');
+
+        const modal = document.getElementById('wifiConnectionModal');
+
+        if (!modal) {
+            console.error('Wi-Fi connection modal not found.');
+            return;
+        }
+
+        bootstrap.Modal.getOrCreateInstance(modal).show();
+    }
+
+    $(document).on('click', '#copyModalWifiPassword', async function () {
+
+        const password = $('#modalWifiPassword').val();
+        const $button = $(this);
+        const originalText = $button.text();
+
+        try {
+
+            await navigator.clipboard.writeText(password);
+
+            $button.text('Copied!');
+
+            setTimeout(() => {
+                $button.text(originalText);
+            }, 2000);
+
+        } catch (error) {
+
+            $('#modalWifiPassword').trigger('select');
+
+        }
+    });
+
+    $(document)
+        .off('click.wifiConnect',
+            '.btn-wifi-connect, #floatingWifiConnect'
+        )
+        .on('click.wifiConnect',
+            '.btn-wifi-connect, #floatingWifiConnect',
+            function (e) {
+
+                e.preventDefault();
+
+                const wifiId = $(this).attr('data-id') || null;
+
+                connectWifi(wifiId);
+
+            }
+        );
 
 })(jQuery);

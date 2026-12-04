@@ -25,6 +25,11 @@
 
     @include('includes.guest.footer')
 
+    @include('includes.guest.floating-wifi')
+
+    <form id="wifiConnectForm" method="POST" class="d-none">
+        @csrf
+    </form>
 </body>
 
 </html>

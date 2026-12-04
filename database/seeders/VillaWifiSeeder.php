@@ -14,7 +14,7 @@ class VillaWifiSeeder extends Seeder
     public function run(): void
     {
         $datas = [
-            ['ssid' => 'URECEL INDONESIA', 'password' => 'urecel123', 'is_active' => true, 'sort_order' => 1],
+            ['ssid' => 'URECEL INDONESIA', 'password' => 'urecel123', 'is_active' => true, 'sort_order' => 1, 'connection_type' => 'captive_portal'],
         ];
         foreach ($datas as $data) {
             VillaWifi::create($data);

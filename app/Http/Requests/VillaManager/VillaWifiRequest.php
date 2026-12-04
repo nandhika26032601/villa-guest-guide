@@ -2,7 +2,9 @@
 
 namespace App\Http\Requests\VillaManager;
 
+use App\Models\VillaManager\VillaWifi;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class VillaWifiRequest extends FormRequest
 {
@@ -52,6 +54,11 @@ class VillaWifiRequest extends FormRequest
             'is_active' => [
                 'required',
                 'boolean',
+            ],
+
+            'connection_type' => [
+                'required',
+                Rule::in(VillaWifi::CONNECTION_TYPES),
             ],
         ];
     }

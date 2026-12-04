@@ -421,5 +421,8 @@
                     soon. We hope you enjoy every moment of your stay.</p>
             </div><span class="coming-tag light-tag" data-i18n="comingSoon">COMING SOON</span>
         </div>
+
     </section>
+
+
 @endsection

@@ -2,6 +2,7 @@
   <link rel="stylesheet" href="{{ asset('guest-guide/guide.css') }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="shortcut icon" href="{{ url('') }}/assets/media/logos/aerobupq.png">
 
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
       rel="stylesheet">
@@ -209,6 +210,68 @@
           flex-shrink: 0;
           white-space: nowrap;
       }
+
+      /* floating button */
+      .floating-wifi-btn {
+          position: fixed;
+          right: 24px;
+          bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+          z-index: 1050;
+
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 10px;
+
+          padding: 14px 22px;
+          border: none;
+          border-radius: 50px;
+
+          background: #1a453b;
+          color: #ffffff;
+
+          font-family: inherit;
+          font-size: 14px;
+          font-weight: 600;
+
+          box-shadow: 0 8px 25px rgba(26, 69, 59, 0.25);
+
+          cursor: pointer;
+          transition: all 0.25s ease;
+      }
+
+      .floating-wifi-btn:hover {
+          background: #12372e;
+          transform: translateY(-3px);
+          color: #ffffff;
+      }
+
+      .floating-wifi-btn:active {
+          transform: scale(0.96);
+      }
+
+      .floating-wifi-icon {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+      }
+
+      .floating-wifi-icon .icon {
+          width: 22px;
+          height: 22px;
+          stroke: currentColor;
+      }
+
+      @media (max-width: 575.98px) {
+          .floating-wifi-btn {
+              right: 16px;
+              bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+              padding: 12px 18px;
+              font-size: 13px;
+          }
+      }
+
+      /* end floating button */
   </style>
   <script>
       window.VILLA_GUIDE_DATA = {{ \Illuminate\Support\Js::from($data) }};
@@ -216,6 +279,18 @@
       window.VILLA_GUIDE_ROUTES = {
           contacts: {{ \Illuminate\Support\Js::from(route('guest-guide.contacts')) }}
       };
+  </script>
+  <script>
+      window.WIFI_CONNECT_URL =
+          {{ \Illuminate\Support\Js::from(
+              route(
+                  'guest-guide.wifi.connect',
+                  [
+                      'id' => '__ID__',
+                  ],
+                  false,
+              ),
+          ) }};
   </script>
   <script src="{{ asset('guest-guide/jquery.min.js') }}"></script>
   <script src="{{ asset('guest-guide/bootstrap.bundle.min.js') }}"></script>

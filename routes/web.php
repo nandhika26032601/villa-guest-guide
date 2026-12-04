@@ -2,6 +2,7 @@
 
 use App\Helpers\UserManagement\PermissionHelper;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\GuestPortalController;
 use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -27,6 +28,11 @@ Route::get(
     '/guest-guide/contacts',
     [HomeController::class, 'contacts']
 )->name('guest-guide.contacts');
+
+Route::post('/guest-guide/wifi/{id}/connect', [
+    GuestPortalController::class,
+    'connect'
+])->name('guest-guide.wifi.connect');
 
 require __DIR__ . '/auth.php';
 
