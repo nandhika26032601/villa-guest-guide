@@ -283,13 +283,9 @@
   <script>
       window.WIFI_CONNECT_URL =
           {{ \Illuminate\Support\Js::from(
-              route(
-                  'guest-guide.wifi.connect',
-                  [
-                      'id' => '__ID__',
-                  ],
-                  false,
-              ),
+              route('guest-guide.wifi.connect', [
+                  'id' => '__ID__',
+              ]),
           ) }};
   </script>
   <script src="{{ asset('guest-guide/jquery.min.js') }}"></script>
