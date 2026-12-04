@@ -636,25 +636,19 @@
 
 
     function connectWifi(wifiId = null) {
-        console.log('connectWifi', wifiId);
 
         const wifiList = getActiveWifi();
 
-        const wifi = wifiId ?
-            wifiList.find(item =>
+        const wifi = wifiId
+            ? wifiList.find(item =>
                 String(item.id) === String(wifiId)
-            ) :
-            wifiList[0];
+            )
+            : wifiList[0];
 
         if (!wifi) {
-            console.warn('Wi-Fi network is unavailable.');
             return;
         }
 
-        /*
-         * Standard Wi-Fi:
-         * Browser tidak bisa melakukan join SSID otomatis.
-         */
         if (wifi.connection_type !== 'captive_portal') {
 
             showWifiConnectionModal(wifi);
@@ -662,22 +656,12 @@
             return;
         }
 
-        /*
-         * Captive Portal Aruba
-         */
         const form = document.getElementById('wifiConnectForm');
 
-        if (!form || !window.WIFI_CONNECT_URL) {
-            console.error('Wi-Fi configuration is unavailable.');
-            return;
-        }
-
-        const url = window.WIFI_CONNECT_URL.replace(
+        form.action = window.WIFI_CONNECT_URL.replace(
             '__ID__',
             encodeURIComponent(wifi.id)
         );
-
-        form.action = url;
 
         form.requestSubmit();
     }

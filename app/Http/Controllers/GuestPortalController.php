@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\VillaManager\VillaWifi as VillaManagerVillaWifi;
+use App\Models\VillaManager\VillaWifi;
 use Illuminate\Http\Request;
 
 class GuestPortalController extends Controller
@@ -11,11 +11,10 @@ class GuestPortalController extends Controller
     {
         abort_unless(
             config('aruba.captive_portal_enabled'),
-            403,
-            'Captive portal is disabled.'
+            403
         );
 
-        $wifi = VillaManagerVillaWifi::query()
+        $wifi = VillaWifi::query()
             ->where('id', $id)
             ->where('is_active', true)
             ->where('connection_type', 'captive_portal')
