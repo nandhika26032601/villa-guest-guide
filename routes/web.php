@@ -4,6 +4,7 @@ use App\Helpers\UserManagement\PermissionHelper;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\GuestPortalController;
 use App\Http\Controllers\HomeController;
+use App\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Session;
@@ -27,7 +28,8 @@ Route::get('/home', [HomeController::class, 'home'])
 Route::get(
     '/guest-guide/contacts',
     [HomeController::class, 'contacts']
-)->name('guest-guide.contacts');
+)
+    ->withoutMiddleware([VerifyCsrfToken::class])->name('guest-guide.contacts');
 
 Route::post('/guest-guide/wifi/{id}/connect', [
     GuestPortalController::class,
