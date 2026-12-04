@@ -19,7 +19,7 @@
             onLeaveTeam: 'Currently on leave', unavailableTeam: 'Currently unavailable', noWorkingShift: 'No working schedule', dayShift: 'Day shift', nightShift: 'Night shift',
             workingDays: [
                 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'
-            ], everyDay: 'Every day',
+            ], everyDay: 'Every day', allDay: 'All day',
         },
         id: {
             navEssentials: 'Kebutuhan utama', navAssistance: 'Bantuan', navSafety: 'Keamanan', navExplore: 'Informasi', needHelp: 'Butuh bantuan?',
@@ -40,12 +40,13 @@
                 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'
             ],
             everyDay: 'Setiap hari',
+            allDay: 'Sepanjang hari',
         }
     };
 
     let lang = 'en';
     try { lang = localStorage.getItem('villa-guide-lang') === 'id' ? 'id' : 'en'; } catch (e) { }
-    let visiblePassword = false;
+    const visibleWifiPasswords = new Set();
     let refreshingContacts = false;
     let toastTimer;
     function t(key) { return (lexicon[lang] && lexicon[lang][key]) || lexicon.en[key] || key; }
@@ -201,7 +202,7 @@
 
         const $list = $('#mealList').empty();
 
-        meals.forEach((item, index) => {
+        meals.forEach((item) => {
             const locale = lang === 'id' ? 'id' : 'en';
 
             const name =
@@ -218,10 +219,12 @@
                 (item.approximate ? t('usually') + ' ' : '') +
                 (item.time || '—');
 
+            const icon = item.icon || 'utensils';
+
             const markup = `
             <div class="meal-item">
                 <div class="meal-icon">
-                    ${svg(index ? 'clock' : 'sun')}
+                    ${svg(icon)}
                 </div>
 
                 <div class="meal-info">
@@ -239,14 +242,112 @@
         });
     }
 
+    function renderBeverages() {
+        const beverages = Array.isArray(guide.beverages)
+            ? guide.beverages
+            : [];
+
+        const $list = $('#beverageList').empty();
+
+        beverages.forEach((item) => {
+            const locale = lang === 'id' ? 'id' : 'en';
+
+            const name =
+                item.name?.[locale] ||
+                item.name?.en ||
+                '';
+
+            const description =
+                item.description?.[locale] ||
+                item.description?.en ||
+                '';
+
+            const formatted = item.time
+                ? (item.approximate ? t('usually') + ' ' : '') + item.time
+                : t('allDay');
+
+            const markup = `
+            <div class="beverage-item">
+
+                <div class="meal-info">
+                    <strong>${safe(name)}</strong>
+
+                    ${description
+                    ? `<small>${safe(description)}</small>`
+                    : ''
+                }
+                </div>
+
+                <span class="meal-time">
+                    ${safe(formatted)}
+                </span>
+
+            </div>
+        `;
+
+            $list.append(markup);
+        });
+    }
+
     function renderEmergency() {
-        $('#emergencyList').empty();
-        const emergencies = Array.isArray(guide.emergency) ? guide.emergency : [];
+
+        const $container = $('#emergencyList');
+
+        $container.empty();
+
+        const emergencies = Array.isArray(guide.emergency)
+            ? guide.emergency
+            : [];
+
+        const lang = (
+            document.documentElement.lang || 'en'
+        ).toLowerCase().split('-')[0];
+
         emergencies.forEach(item => {
-            const display = safe(item.number || '—');
-            const dial = String(item.dial || item.number || '').replace(/[^\d+]/g, '');
-            const markup = `<div class="col-6"><a class="emergency-item" href="${dial ? 'tel:' + safe(dial) : '#'}"><span><strong>${display}</strong><small>${safe(t(item.key))}</small></span>${svg('arrow')}</a></div>`;
-            $('#emergencyList').append(markup);
+
+            const name = lang === 'id'
+                ? item.name_id || item.name_en
+                : item.name_en || item.name_id;
+
+            const display = item.number || '—';
+
+            const rawDial = String(
+                item.dial || item.number || ''
+            ).trim();
+
+            const dial = /^\+?[\d\s().-]+$/.test(rawDial)
+                ? rawDial.replace(/[^\d+]/g, '')
+                : '';
+
+            const validDial = /^\+?\d+$/.test(dial);
+
+            const markup = `
+            <div class="col-6">
+
+                <a class="emergency-item"
+                    ${validDial
+                    ? `href="tel:${safe(dial)}"`
+                    : 'aria-disabled="true"'}>
+
+                    <span>
+                        <strong>
+                            ${safe(display)}
+                        </strong>
+
+                        <small>
+                            ${safe(name || '—')}
+                        </small>
+                    </span>
+
+                    ${svg('arrow')}
+
+                </a>
+
+            </div>
+        `;
+
+            $container.append(markup);
+
         });
     }
     function renderHospital() {
@@ -259,10 +360,96 @@
         $('#hospitalMap').attr('href', 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q));
     }
     function renderWifi() {
-        const wifi = guide.wifi || {};
-        $('#wifiSsid').text(wifi.ssid || t('networkUnknown'));
-        $('#wifiPassword').text(visiblePassword ? (wifi.password || '—') : '••••••••');
-        $('#togglePassword').attr('aria-label', visiblePassword ? t('hidePassword') : t('showPassword')).attr('title', visiblePassword ? t('hidePassword') : t('showPassword')).html(svg(visiblePassword ? 'eye-off' : 'eye'));
+        const networks = Array.isArray(guide.wifi)
+            ? guide.wifi
+            : [];
+
+        const $list = $('#wifiList').empty();
+
+        if (!networks.length) {
+            $list.append(
+                $('<div>', {
+                    class: 'wifi-credentials text-muted',
+                    text: t('networkUnknown')
+                })
+            );
+
+            return;
+        }
+
+        networks.forEach((wifi, index) => {
+            const wifiId = String(wifi.id ?? index);
+            const isVisible = visibleWifiPasswords.has(wifiId);
+            const hasPassword = Boolean(wifi.password);
+
+            const password = !hasPassword
+                ? '—'
+                : isVisible
+                    ? wifi.password
+                    : '••••••••';
+
+            const passwordLabel = t(
+                isVisible ? 'hidePassword' : 'showPassword'
+            );
+
+            const markup = `
+            <div class="wifi-network">
+
+                <div class="wifi-credentials">
+
+                    <div class="wifi-field">
+                        <span>${safe(t('networkLabel'))}</span>
+                        <strong>
+                            ${safe(wifi.ssid || t('networkUnknown'))}
+                        </strong>
+                    </div>
+
+                    <div class="wifi-field">
+                        <span>${safe(t('passwordLabel'))}</span>
+
+                        <div class="d-flex gap-2 align-items-center">
+
+                            <strong class="wifi-password">
+                                ${safe(password)}
+                            </strong>
+
+                            <button type="button"
+                                class="bare-icon-button toggle-wifi-password"
+                                data-id="${safe(wifiId)}"
+                                aria-label="${safe(passwordLabel)}"
+                                title="${safe(passwordLabel)}"
+                                aria-pressed="${isVisible}"
+                                ${!hasPassword ? 'disabled' : ''}>
+
+                                ${svg(isVisible ? 'eye-off' : 'eye')}
+
+                            </button>
+
+                        </div>
+                    </div>
+
+                </div>
+
+                <button type="button"
+                    class="full-action copy-wifi-password"
+                    data-id="${safe(wifiId)}"
+                    ${!hasPassword ? 'disabled' : ''}>
+
+                    ${svg('copy')}
+
+                    <span>${safe(t('copyPassword'))}</span>
+
+                    <svg class="icon small-arrow">
+                        <use href="#i-arrow" />
+                    </svg>
+
+                </button>
+
+            </div>
+        `;
+
+            $list.append(markup);
+        });
     }
     function applyLanguage(next) {
         lang = next === 'id' ? 'id' : 'en';
@@ -270,7 +457,7 @@
         $('html').attr('lang', lang);
         $('.lang-btn').each(function () { const active = $(this).data('lang') === lang; $(this).toggleClass('active', active).attr('aria-pressed', String(active)); });
         $('[data-i18n]').each(function () { const key = $(this).attr('data-i18n'); if (key === 'heroTitle' || key === 'rulesBody') { $(this).html(t(key)); } else { $(this).text(t(key)); } });
-        renderContacts(); renderMeals(); renderEmergency(); renderWifi(); renderHospital();
+        renderContacts(); renderMeals(); renderEmergency(); renderWifi(); renderHospital(); renderBeverages();
     }
     function copyText(text) {
         if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
@@ -357,10 +544,44 @@
         $('#footerYear').text(new Date().getFullYear());
         applyLanguage(lang);
         $('.lang-btn').on('click', function () { applyLanguage($(this).data('lang')); });
-        $('#togglePassword').on('click', function () { visiblePassword = !visiblePassword; renderWifi(); });
-        $('#copyWifi').on('click', function () { const pass = guide.wifi && guide.wifi.password; if (!pass) { showToast(t('networkUnknown')); return; } copyText(pass).then(() => showToast(t('copied'))).catch(() => { visiblePassword = true; renderWifi(); showToast(t('copyFailed')); }); });
+        // $('#togglePassword').on('click', function () { visiblePassword = !visiblePassword; renderWifi(); });
+        // $('#copyWifi').on('click', function () { const pass = guide.wifi && guide.wifi.password; if (!pass) { showToast(t('networkUnknown')); return; } copyText(pass).then(() => showToast(t('copied'))).catch(() => { visiblePassword = true; renderWifi(); showToast(t('copyFailed')); }); });
         $(document).on('click', '[data-unconfigured="true"]', function (e) { e.preventDefault(); showToast(t('phoneMissing')); });
         $('.mobile-bottom-nav a').on('click', function () { $('.mobile-bottom-nav a').removeClass('active'); $(this).addClass('active'); });
+        $('#wifiList').on('click', '.toggle-wifi-password', function () {
+            const wifiId = String($(this).attr('data-id'));
+
+            if (visibleWifiPasswords.has(wifiId)) {
+                visibleWifiPasswords.delete(wifiId);
+            } else {
+                visibleWifiPasswords.add(wifiId);
+            }
+
+            renderWifi();
+        });
+
+        $('#wifiList').on('click', '.copy-wifi-password', async function () {
+            const wifiId = String($(this).attr('data-id'));
+
+            const networks = Array.isArray(guide.wifi)
+                ? guide.wifi
+                : [];
+
+            const wifi = networks.find((item, index) =>
+                String(item.id ?? index) === wifiId
+            );
+
+            if (!wifi?.password) return;
+
+            try {
+                await copyText(wifi.password);
+
+                showToast(t('copied'));
+            } catch (error) {
+                showToast(t('copyFailed'));
+            }
+        });
+
         setInterval(refreshContacts, 60000);
     });
     document.addEventListener('visibilitychange', function () {
@@ -368,4 +589,6 @@
             refreshContacts();
         }
     });
+
+
 })(jQuery);

@@ -3,6 +3,8 @@
 namespace App\Http\Requests\VillaManager;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
+use App\Helpers\MealIconHelper;
 
 class VillaMealRequest extends FormRequest
 {
@@ -40,6 +42,10 @@ class VillaMealRequest extends FormRequest
             'approximate' => 'required|boolean',
             'sort_order' => 'required|integer|min:0',
             'is_active' => 'required|boolean',
+            'icon' => [
+                'required',
+                Rule::in(MealIconHelper::keys()),
+            ],
         ];
     }
 }

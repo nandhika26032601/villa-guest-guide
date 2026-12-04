@@ -87,4 +87,43 @@
          <rect x="5" y="10" width="14" height="11" rx="2" />
          <path d="M8 10V7a4 4 0 0 1 8 0v3" />
      </symbol>
+
+     <symbol id="i-sunrise" viewBox="0 0 24 24">
+         <path d="M12 2v3M4.93 6.93l2.12 2.12
+             M2 18h20M19.07 6.93l-2.12 2.12
+             M5 22h14M6 18a6 6 0 0 1 12 0" />
+     </symbol>
+
+     <symbol id="i-sun" viewBox="0 0 24 24">
+         <circle cx="12" cy="12" r="4" />
+         <path d="M12 2v2M12 20v2M2 12h2M20 12h2
+             M4.93 4.93l1.42 1.42
+             M17.65 17.65l1.42 1.42
+             M4.93 19.07l1.42-1.42
+             M17.65 6.35l1.42-1.42" />
+     </symbol>
+
+     <symbol id="i-moon" viewBox="0 0 24 24">
+         <path d="M20.9 13.35A9 9 0 0 1 10.65 3.1
+             9 9 0 1 0 20.9 13.35Z" />
+     </symbol>
+
+     <symbol id="i-sandwich" viewBox="0 0 24 24">
+         <path d="M3 11l8-7a2 2 0 0 1 2 0l8 7
+             M3 11h18v5H3zM3 19h18
+             M3 16v3M21 16v3" />
+     </symbol>
+
+     <symbol id="i-coffee" viewBox="0 0 24 24">
+         <path d="M3 8h14v6a4 4 0 0 1-4 4H7
+             a4 4 0 0 1-4-4z
+             M17 9h2a3 3 0 0 1 0 6h-2
+             M3 22h18M7 2v3M11 2v3" />
+     </symbol>
+
+     <symbol id="i-utensils" viewBox="0 0 24 24">
+         <path d="M4 3v6a3 3 0 0 0 6 0V3
+             M7 3v19M20 3c-4 2-5 6-5 11h5
+             M20 3v19" />
+     </symbol>
  </svg>

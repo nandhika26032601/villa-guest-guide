@@ -68,6 +68,9 @@ Route::middleware([
                     require __DIR__ . '/villa-manager/villa-manager.php';
                     require __DIR__ . '/villa-manager/villa-wifis.php';
                     require __DIR__ . '/villa-manager/meal.php';
+                    require __DIR__ . '/villa-manager/beverage.php';
+                    require __DIR__ . '/villa-manager/emergency-number.php';
+                    require __DIR__ . '/villa-manager/nearest-hospital.php';
                 });
             });
         }

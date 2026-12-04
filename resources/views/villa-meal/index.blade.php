@@ -55,74 +55,100 @@
         </div>
     </div>
 
-
     <x-modal.custom-modal :name="'crupCustom'" :action="'#'" :ukuran="'modal-xl'">
-
         <x-slot:body>
-
             <input type="hidden" name="id" id="id">
             <input type="hidden" name="mode" id="mode">
 
-            <div class="row">
-                <div class="col-sm-6">
-                    <label class="form-label">
+            <div class="row g-5">
+
+                {{-- Meal Time --}}
+                <div class="col-md-6">
+                    <label for="meal_time" class="form-label">
                         {{ __('global.meal-time') }}
                     </label>
                     <input type="time" class="form-control" id="meal_time" name="meal_time">
                 </div>
 
-                <div class="col-sm-6 mt-4">
+                {{-- Icon --}}
+                <div class="col-md-6">
+                    <label for="icon" class="form-label required">
+                        {{ __('global.icon') }}
+                    </label>
+                    <select class="form-select" id="icon" name="icon" data-control="select2"
+                        data-dropdown-parent="#crupCustomModal" data-hide-search="true">
+                        @foreach ($mealIcons as $key => $label)
+                            <option value="{{ $key }}">
+                                {{ $label }}
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+
+                {{-- Name English --}}
+                <div class="col-md-6">
                     <x-modal.body :tipe="'text'" :label="__('global.name-en')" :id="'name_en'" :validation="__('global.p-insert-name-en')"
                         :upper="false" />
                 </div>
 
-                <div class="col-sm-6 mt-4">
+                {{-- Name Indonesia --}}
+                <div class="col-md-6">
                     <x-modal.body :tipe="'text'" :label="__('global.name-id')" :id="'name_id'" :validation="__('global.p-insert-name-id')"
                         :upper="false" />
                 </div>
 
-                <div class="col-sm-6 mt-4">
-                    <label class="form-label">
+                {{-- Description English --}}
+                <div class="col-md-6">
+                    <label for="description_en" class="form-label">
                         {{ __('global.description-en') }}
                     </label>
                     <textarea id="description_en" name="description_en" class="form-control" rows="4"
                         placeholder="{{ __('global.p-insert-description-en') }}"></textarea>
                 </div>
 
-                <div class="col-sm-6 mt-4">
-                    <label class="form-label">
+                {{-- Description Indonesia --}}
+                <div class="col-md-6">
+                    <label for="description_id" class="form-label">
                         {{ __('global.description-id') }}
                     </label>
                     <textarea id="description_id" name="description_id" class="form-control" rows="4"
                         placeholder="{{ __('global.p-insert-description-id') }}"></textarea>
                 </div>
 
-                <div class="col-sm-4 mt-4">
-                    <label class="form-label">
+                {{-- Sort Order --}}
+                <div class="col-md-4">
+                    <label for="sort_order" class="form-label">
                         {{ __('global.sort-order') }}
                     </label>
                     <input type="number" id="sort_order" name="sort_order" class="form-control" value="0"
                         min="0">
                 </div>
 
-                <div class="col-sm-4 mt-4">
+                {{-- Approximate Time --}}
+                <div class="col-md-4">
                     <label class="form-label d-block">
                         {{ __('global.approximate-time') }}
                     </label>
-                    <input type="checkbox" id="approximate" name="approximate" class="form-check-input">
-                    <label for="approximate">
-                        {{ __('global.usually') }}
-                    </label>
+                    <div class="form-check form-check-custom form-check-solid mt-3">
+                        <input class="form-check-input" type="checkbox" id="approximate" name="approximate" value="1">
+                        <label class="form-check-label" for="approximate">
+                            {{ __('global.usually') }}
+                        </label>
+                    </div>
                 </div>
 
-                <div class="col-sm-4 mt-4">
+                {{-- Status --}}
+                <div class="col-md-4">
                     <label class="form-label d-block">
                         {{ __('global.status') }}
                     </label>
-                    <input type="checkbox" id="is_active" name="is_active" class="form-check-input" checked>
-                    <label for="is_active">
-                        {{ __('global.active') }}
-                    </label>
+                    <div class="form-check form-check-custom form-check-solid mt-3">
+                        <input class="form-check-input" type="checkbox" id="is_active" name="is_active" value="1"
+                            checked>
+                        <label class="form-check-label" for="is_active">
+                            {{ __('global.active') }}
+                        </label>
+                    </div>
                 </div>
 
             </div>
@@ -134,15 +160,15 @@
                 <x-layout.button :class="'btn-primary'" :id="'update'" :onclick="'crup(this, \'crupCustomModal\')'" :icon="'ki-outline ki-save-2 fs-2'"
                     :name="__('global.update')" />
             </x-slot:footer>
-
         </x-slot:body>
-
     </x-modal.custom-modal>
+
 @endsection
 
 @push('scripts')
     <script type="text/javascript">
         let villaWifiGridApi = null;
+        const mealIconOptions = {{ \Illuminate\Support\Js::from($mealIcons) }};
         window.villaWifiGridApi = null;
 
         const columnDefs = [{
@@ -187,6 +213,16 @@
                 filter: 'agTextColumnFilter',
                 valueFormatter: p =>
                     p.value ? p.value.substring(0, 5) : '-'
+            },
+            {
+                field: 'icon',
+                headerName: '{{ __('global.icon') }}',
+                minWidth: 150,
+                filter: 'agTextColumnFilter',
+                valueFormatter: p => {
+                    return mealIconOptions[p.value] ||
+                        mealIconOptions.other;
+                }
             },
             {
                 field: 'approximate',
@@ -356,7 +392,7 @@
             $('#save').show();
             $('#update').hide();
 
-            $('#mode').val('create');
+            $('#mode').val('add');
             $('#id').val('');
 
             $('#name_en').val('');
@@ -364,9 +400,9 @@
             $('#description_en').val('');
             $('#description_id').val('');
             $('#meal_time').val('');
-            $('#sort_order').val(0);
-
+            $('#icon').val('other').trigger('change');
             $('#approximate').prop('checked', false);
+            $('#sort_order').val(0);
             $('#is_active').prop('checked', true);
 
             $('#crupCustomModal').modal('show');
@@ -392,6 +428,7 @@
                 'is_active',
                 $('#is_active').is(':checked') ? 1 : 0
             );
+            formData.set('icon', $('#icon').val());
 
             formData.delete('key');
 
@@ -454,6 +491,11 @@
                         'checked',
                         Number(response.is_active) === 1
                     );
+
+                    $('#icon')
+                        .val(response.icon || 'other')
+                        .trigger('change');
+
                     $('#crupCustomModal').modal('toggle');
                 },
                 error: function(response) {

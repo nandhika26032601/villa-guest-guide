@@ -196,4 +196,33 @@ return [
     'p-insert-name-id' => 'Mohon masukkan nama dalam bahasa Indonesia.',
     'p-insert-description-en' => 'Mohon masukkan deskripsi dalam bahasa Inggris.',
     'p-insert-description-id' => 'Mohon masukkan deskripsi dalam bahasa Indonesia.',
+
+    'food-and-beverage' => 'Makanan & Minuman',
+    'villa-meal' => 'Makanan',
+    'villa-beverage' => 'Minuman',
+    'icon' => 'Ikon',
+
+    'beverage-time' => 'Waktu Minuman',
+    'breakfast' => 'Sarapan',
+    'lunch' => 'Makan Siang',
+    'dinner' => 'Makan Malam',
+    'snack' => 'Makanan Ringan',
+    'tea-time' => 'Waktu Minum Teh',
+    'other' => 'Lainnya',
+    'all-day' => 'Sepanjang Hari',
+    'approximate' => 'Perkiraan Waktu',
+    'p-select-icon' => 'Silakan pilih ikon.',
+
+    'beverage-time-hint' => 'Kosongkan jika tersedia sepanjang hari.',
+    'approximate-time-hint' => 'Aktifkan jika waktu penyajian tidak tetap.',
+
+    'emergency-numbers' => 'Nomor Darurat',
+    'emergency-number' => 'Nomor Darurat',
+    'phone-number' => 'Nomor Telepon',
+    'dial-number' => 'Nomor Panggilan',
+
+    'p-insert-phone-number' => 'Silakan masukkan nomor telepon.',
+    'p-insert-dial-number' => 'Silakan masukkan nomor panggilan.',
+
+    'nearest-hospital' => 'Rumah Sakit Terdekat',
 ];

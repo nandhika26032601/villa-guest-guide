@@ -113,7 +113,7 @@ return [
     'p-select-category' => 'Please select category',
     'created-by' => 'Created By',
 
-    'villa-manager' => 'Villa Manager',
+    'villa-manager' => 'Manager',
 
     'confirm-save-title' => 'Save Confirmation',
     'confirm-save-message' => 'Are you sure you want to save this data?',
@@ -152,7 +152,7 @@ return [
     'duty_status' => 'Duty Status',
     'personal-information' => 'Personal Information',
     'basic-information' => 'Basic information and contact details of the villa manager.',
-    'villa-wifis' => 'Villa WiFis',
+    'villa-wifis' => 'WiFis',
     'villas' => 'Villas',
     'ssid' => 'SSID',
     'password' => 'Password',
@@ -163,7 +163,7 @@ return [
     'status' => 'Status',
     'active' => 'Active',
     'inactive' => 'Inactive',
-    'villa-meal' => 'Villa Meal',
+    'villa-meal' => 'Meal',
 
     // Master Meals
     'meals' => 'Meals',
@@ -190,4 +190,35 @@ return [
     'p-insert-description-en' => 'Please enter the description in English.',
     'p-insert-description-id' => 'Please enter the description in Indonesian.',
 
+    'food-and-beverage' => 'Food & Beverage',
+    'villa-beverage' => 'Beverages',
+    'icon' => 'Icon',
+
+    'beverage-time' => 'Beverage Time',
+    'breakfast' => 'Breakfast',
+    'lunch' => 'Lunch',
+    'dinner' => 'Dinner',
+    'snack' => 'Snack',
+    'tea-time' => 'Tea Time',
+    'other' => 'Other',
+    'all-day' => 'All Day',
+    'approximate' => 'Approximate',
+    'p-select-icon' => 'Please select an icon.',
+
+    'beverage-time-hint' => 'Leave empty if available throughout the day.',
+    'approximate-time-hint' => 'Enable if the serving time is not fixed.',
+    'villa-emergency-number' => 'Emergency Number',
+    'emergency-number' => 'Emergency Number',
+    'master-emergency-number' => 'Master Emergency Number',
+    'add-emergency-number' => 'Add Emergency Number',
+    'edit-emergency-number' => 'Edit Emergency Number',
+
+    'emergency-numbers' => 'Emergency Numbers',
+    'phone-number' => 'Phone Number',
+    'dial-number' => 'Dial Number',
+
+    'p-insert-phone-number' => 'Please enter the phone number.',
+    'p-insert-dial-number' => 'Please enter the dial number.',
+
+    'nearest-hospital' => 'Nearest Hospital',
 ];

@@ -97,87 +97,204 @@
     </section>
 
     <section class="content-section" id="essentials" aria-labelledby="essentialsTitle">
+
         <div class="section-heading">
             <div>
-                <div class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="sectionTwo">02 / THE
-                        ESSENTIALS</span></div>
-                <h2 id="essentialsTitle" data-i18n="essentialsTitle">The little things, sorted.</h2>
-                <p data-i18n="essentialsSubtitle">Everything to help you settle in and make the most of your stay.
+                <div class="eyebrow">
+                    <span class="eyebrow-dot"></span>
+                    <span data-i18n="sectionTwo">02 / THE ESSENTIALS</span>
+                </div>
+
+                <h2 id="essentialsTitle" data-i18n="essentialsTitle">
+                    The little things, sorted.
+                </h2>
+
+                <p data-i18n="essentialsSubtitle">
+                    Everything to help you settle in and make the most of your stay.
                 </p>
             </div>
         </div>
-        <div class="row g-4 align-items-stretch">
-            <div class="col-lg-5" id="wifi">
-                <article class="soft-card wifi-card h-100">
-                    <div class="card-top"><span class="large-card-icon mint"><svg class="icon">
-                                <use href="#i-wifi" />
-                            </svg></span><span class="meta-pill"><svg class="icon">
-                                <use href="#i-check" />
-                            </svg> <span data-i18n="easyAccess">EASY ACCESS</span></span></div>
-                    <h3 data-i18n="wifiTitle">Wi-Fi, ready for you.</h3>
-                    <p data-i18n="wifiSubtitle">Stay connected, share the moments, and make yourself at home.</p>
-                    <div class="wifi-credentials">
-                        <div class="wifi-field"><span data-i18n="networkLabel">NETWORK</span><strong
-                                id="wifiSsid">—</strong></div>
-                        <div class="wifi-field"><span data-i18n="passwordLabel">PASSWORD</span>
-                            <div class="d-flex gap-2 align-items-center"><strong id="wifiPassword"
-                                    class="wifi-password">••••••••</strong><button type="button"
-                                    class="bare-icon-button" id="togglePassword" aria-label="Show password"
-                                    title="Show password"><svg class="icon">
-                                        <use href="#i-eye" />
-                                    </svg></button></div>
-                        </div>
+
+        <div class="row g-4 align-items-start">
+
+            {{-- LEFT COLUMN --}}
+            <div class="col-lg-5">
+
+                <div class="d-flex flex-column gap-4">
+
+                    {{-- WiFi --}}
+                    <div id="wifi">
+
+                        <article class="soft-card wifi-card">
+
+                            <div class="card-top">
+
+                                <span class="large-card-icon mint">
+                                    <svg class="icon">
+                                        <use href="#i-wifi" />
+                                    </svg>
+                                </span>
+
+                                <span class="meta-pill">
+                                    <svg class="icon">
+                                        <use href="#i-check" />
+                                    </svg>
+
+                                    <span data-i18n="easyAccess">
+                                        EASY ACCESS
+                                    </span>
+                                </span>
+
+                            </div>
+
+                            <h3 data-i18n="wifiTitle">
+                                Wi-Fi, ready for you.
+                            </h3>
+
+                            <p data-i18n="wifiSubtitle">
+                                Stay connected, share the moments,
+                                and make yourself at home.
+                            </p>
+
+                            {{-- Dynamic WiFi List --}}
+                            <div id="wifiList"></div>
+
+                        </article>
+
                     </div>
-                    <button type="button" class="full-action" id="copyWifi"><svg class="icon">
-                            <use href="#i-copy" />
-                        </svg><span data-i18n="copyPassword">Copy password</span><svg class="icon small-arrow">
-                            <use href="#i-arrow" />
-                        </svg></button>
-                </article>
-            </div>
-            <div class="col-lg-7" id="meals">
-                <article class="soft-card meals-card h-100">
-                    <div class="card-top"><span class="large-card-icon peach"><svg class="icon">
-                                <use href="#i-utensils" />
-                            </svg></span><span class="meta-pill"><svg class="icon">
-                                <use href="#i-clock" />
-                            </svg> <span data-i18n="dailyDining">DAILY DINING</span></span></div>
-                    <h3 data-i18n="mealsTitle">Good food, good days.</h3>
-                    <p data-i18n="mealsSubtitle">A little fuel for your adventures, at a relaxed pace.</p>
-                    <div class="meal-list" id="mealList"></div>
-                    <div class="meal-footnote"><svg class="icon">
-                            <use href="#i-info" />
-                        </svg><span data-i18n="allergiesNote">Please tell our team if you have any food
-                            allergies.</span></div>
-                </article>
-            </div>
-        </div>
-        <div class="row g-4 mt-0">
-            <div class="col-md-6">
-                <article class="info-tile h-100">
-                    <div class="info-icon"><svg class="icon">
-                            <use href="#i-droplet" />
-                        </svg></div>
+
+                    {{-- Dogs --}}
                     <div>
-                        <h3 data-i18n="waterTitle">Drinking water</h3>
-                        <p data-i18n="waterDesc">Please don't drink tap water. Fresh drinking water is provided —
-                            ask the villa manager whenever you need more.</p>
+
+                        <article class="info-tile">
+
+                            <div class="info-icon cream">
+                                <svg class="icon">
+                                    <use href="#i-paw" />
+                                </svg>
+                            </div>
+
+                            <div class="flex-grow-1">
+
+                                <h3 data-i18n="dogsTitle">
+                                    Our four-legged friends
+                                </h3>
+
+                                <p data-i18n="dogsDesc">
+                                    Dogs live on the property and are cared for
+                                    by our team. If you prefer some distance
+                                    or have an allergy, just let us know.
+                                </p>
+
+                            </div>
+
+                        </article>
+
                     </div>
-                </article>
+
+                </div>
+
             </div>
-            <div class="col-md-6">
-                <article class="info-tile h-100">
-                    <div class="info-icon cream"><svg class="icon">
-                            <use href="#i-paw" />
-                        </svg></div>
-                    <div>
-                        <h3 data-i18n="dogsTitle">Our four-legged friends</h3>
-                        <p data-i18n="dogsDesc">Dogs live on the property and are cared for by our team. If you
-                            prefer some distance or have an allergy, just let us know.</p>
+
+            {{-- RIGHT COLUMN --}}
+            <div class="col-lg-7">
+
+                <div class="d-flex flex-column gap-4">
+
+                    {{-- Meals --}}
+                    <div id="meals">
+
+                        <article class="soft-card meals-card">
+
+                            <div class="card-top">
+
+                                <span class="large-card-icon peach">
+                                    <svg class="icon">
+                                        <use href="#i-utensils" />
+                                    </svg>
+                                </span>
+
+                                <span class="meta-pill">
+                                    <svg class="icon">
+                                        <use href="#i-clock" />
+                                    </svg>
+
+                                    <span data-i18n="dailyDining">
+                                        DAILY DINING
+                                    </span>
+                                </span>
+
+                            </div>
+
+                            <h3 data-i18n="mealsTitle">
+                                Good food, good days.
+                            </h3>
+
+                            <p data-i18n="mealsSubtitle">
+                                A little fuel for your adventures,
+                                at a relaxed pace.
+                            </p>
+
+                            {{-- Dynamic Meal List --}}
+                            <div class="meal-list" id="mealList"></div>
+
+                            <div class="meal-footnote">
+
+                                <svg class="icon">
+                                    <use href="#i-info" />
+                                </svg>
+
+                                <span data-i18n="allergiesNote">
+                                    Please tell our team if you have
+                                    any food allergies.
+                                </span>
+
+                            </div>
+
+                        </article>
+
                     </div>
-                </article>
+
+                    {{-- Drinking Water & Beverages --}}
+                    <div id="beverages">
+
+                        <article class="info-tile">
+
+                            <div class="info-icon">
+                                <svg class="icon">
+                                    <use href="#i-droplet" />
+                                </svg>
+                            </div>
+
+                            <div class="flex-grow-1">
+
+                                <h3 data-i18n="waterTitle">
+                                    Drinking water
+                                </h3>
+
+                                {{-- Static Water Warning --}}
+                                <p data-i18n="waterDesc">
+                                    Please don't drink tap water.
+                                    Fresh drinking water is provided —
+                                    ask the villa manager whenever
+                                    you need more.
+                                </p>
+
+                                {{-- Dynamic Beverage List --}}
+                                <div id="beverageList" class="beverage-list"></div>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+                </div>
+
             </div>
+
         </div>
+
     </section>
 
     <section class="content-section" id="safety" aria-labelledby="safetyTitle">

@@ -59,8 +59,8 @@
             <input type="month" required id="{{ $id }}" class="form-control p-2" autocomplete="off"
                 attr-validation="{{ $validation }}">
         @elseif ($tipe == 'time')
-            <input type="time" required id="{{ $id }}" class="form-control p-2" autocomplete="off"
-                attr-validation="{{ $validation }}">
+            <input type="time" {{ $required }} id="{{ $id }}" class="form-control p-2"
+                autocomplete="off" attr-validation="{{ $validation }}">
         @elseif ($tipe == 'datetime')
             <input type="datetime-local" required id="{{ $id }}" class="form-control p-2" autocomplete="off"
                 attr-validation="{{ $validation }}">

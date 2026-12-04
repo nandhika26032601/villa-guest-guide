@@ -3,11 +3,27 @@
  @endcan
  @if (session('mode') == 'user')
      @can('MenuVillaManager')
-         <x-layout.navbar :mode="'dropdown'" :name="__('global.villas')" :here="in_array($page, ['villa-manager', 'villa-wifis', 'villa-meal']) ? 'active' : ''">
+         <x-layout.navbar :mode="'dropdown'" :name="__('global.villas')" :here="in_array($page, [
+             'villa-manager',
+             'villa-wifis',
+             'villa-meal',
+             'villa-beverage',
+             'villa-emergency-number',
+             'nearest-hospital',
+         ])
+             ? 'active'
+             : ''">
              <x-slot:sub>
                  <x-layout.navbar :mode="'single'" :name="__('global.villa-manager')" :here="$page == 'villa-manager' ? 'active' : ''" :route="route('villa-manager.index', ['locale' => app()->getLocale()])" />
                  <x-layout.navbar :mode="'single'" :name="__('global.villa-wifis')" :here="$page == 'villa-wifis' ? 'active' : ''" :route="route('villa-wifis.index', ['locale' => app()->getLocale()])" />
-                 <x-layout.navbar :mode="'single'" :name="__('global.villa-meal')" :here="$page == 'villa-meal' ? 'active' : ''" :route="route('meal.index', ['locale' => app()->getLocale()])" />
+                 <x-layout.navbar :mode="'sub'" :name="__('global.food-and-beverage')" :here="in_array($page, ['villa-meal', 'villa-beverage']) ? 'active' : ''">
+                     <x-slot:sub>
+                         <x-layout.navbar :mode="'single'" :name="__('global.villa-meal')" :here="$page == 'villa-meal' ? 'active' : ''" :route="route('meal.index', ['locale' => app()->getLocale()])" />
+                         <x-layout.navbar :mode="'single'" :name="__('global.villa-beverage')" :here="$page == 'villa-beverage' ? 'active' : ''" :route="route('beverage.index', ['locale' => app()->getLocale()])" />
+                     </x-slot:sub>
+                 </x-layout.navbar>
+                 <x-layout.navbar :mode="'single'" :name="__('global.emergency-number')" :here="$page == 'villa-emergency-number' ? 'active' : ''" :route="route('emergency-number.index', ['locale' => app()->getLocale()])" />
+                 <x-layout.navbar :mode="'single'" :name="__('global.nearest-hospital')" :here="$page == 'nearest-hospital' ? 'active' : ''" :route="route('nearest-hospital.index', ['locale' => app()->getLocale()])" />
              </x-slot:sub>
          </x-layout.navbar>
      @endcan

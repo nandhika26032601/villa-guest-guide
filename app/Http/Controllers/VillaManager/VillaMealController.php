@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\VillaManager;
 
 use App\Helpers\Global\AgGridHelper;
+use App\Helpers\MealIconHelper;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Global\AgGridRequest;
 use App\Http\Requests\VillaManager\VillaMealRequest;
@@ -23,7 +24,9 @@ class VillaMealController extends Controller
     {
         $page = 'villa-meal';
         $title = strtoupper(__('global.villa-meal'));
-        return view('villa-meal.index', compact('title', 'page'));
+        $mealIcons = MealIconHelper::options();
+
+        return view('villa-meal.index', compact('title', 'page', 'mealIcons'));
     }
 
     public function datatable(AgGridRequest $agGridRequest)

@@ -36,6 +36,179 @@
           background: #f1f1f1;
           color: #777;
       }
+
+      .wifi-network+.wifi-network {
+          margin-top: 20px;
+          padding-top: 20px;
+          border-top: 1px solid rgba(128, 128, 128, 0.15);
+      }
+
+      .wifi-password,
+      .wifi-field strong {
+          overflow-wrap: anywhere;
+          min-width: 0;
+      }
+
+      .wifi-network button:disabled {
+          opacity: 0.5;
+          cursor: not-allowed;
+      }
+
+      .beverage-list {
+          display: flex;
+          flex-direction: column;
+          gap: 14px;
+          margin-top: 22px;
+      }
+
+      /* .beverage-item {
+          display: flex;
+          align-items: center;
+          gap: 14px;
+          padding: 14px 16px;
+          background: #f8faf9;
+          border: 1px solid #edf1ee;
+          border-radius: 16px;
+          transition: all .2s ease;
+      } */
+
+      .beverage-item:hover {
+          background: #eff7f3;
+          border-color: #dcebe2;
+      }
+
+      .meal-item:hover {
+          background: #faf7ee;
+          border-color: #f3ebd7;
+      }
+
+      .beverage-icon {
+          width: 44px;
+          height: 44px;
+          flex-shrink: 0;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          background: #e6f3ec;
+          border-radius: 12px;
+          font-size: 22px;
+      }
+
+      .beverage-info {
+          min-width: 0;
+      }
+
+      .beverage-info strong {
+          display: block;
+          font-weight: 600;
+          font-size: 14px;
+          margin-bottom: 4px;
+      }
+
+      .beverage-info small {
+          display: block;
+          font-size: 12px;
+          line-height: 1.6;
+          color: #6b7280;
+      }
+
+      .icon {
+          width: 20px;
+          height: 20px;
+          fill: none;
+          stroke: currentColor;
+          stroke-width: 1.8;
+          stroke-linecap: round;
+          stroke-linejoin: round;
+      }
+
+      .food-service-item {
+          display: flex;
+          align-items: flex-start;
+          gap: 14px;
+          padding: 16px 0;
+          border-bottom: 1px solid rgba(128, 128, 128, 0.15);
+      }
+
+      .food-service-item:last-child {
+          border-bottom: 0;
+      }
+
+      .food-service-icon {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 44px;
+          height: 44px;
+          flex: 0 0 44px;
+          border-radius: 14px;
+          background: #edf5ef;
+          color: #527d62;
+      }
+
+      .food-service-content {
+          flex: 1;
+          min-width: 0;
+      }
+
+      .food-service-heading {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          flex-wrap: wrap;
+          gap: 8px;
+      }
+
+      .food-service-heading strong {
+          font-size: 14px;
+          font-weight: 600;
+      }
+
+      .food-service-time {
+          font-size: 12px;
+          font-weight: 500;
+          padding: 5px 10px;
+          border-radius: 20px;
+          background: #f3f5f4;
+          color: #52705d;
+          white-space: nowrap;
+      }
+
+      .food-service-content p {
+          margin: 5px 0 0;
+          font-size: 13px;
+          line-height: 1.6;
+      }
+
+      .beverage-list:not(:empty) {
+          margin-top: 16px;
+          padding-top: 4px;
+          border-top: 1px solid rgba(128, 128, 128, 0.15);
+      }
+
+      .beverage-item {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+          padding: 12px 0;
+          border-bottom: 1px solid rgba(128, 128, 128, 0.12);
+      }
+
+      .beverage-item:last-child {
+          border-bottom: none;
+          padding-bottom: 0;
+      }
+
+      .beverage-item .meal-info {
+          flex: 1;
+          min-width: 0;
+      }
+
+      .beverage-item .meal-time {
+          flex-shrink: 0;
+          white-space: nowrap;
+      }
   </style>
   <script>
       window.VILLA_GUIDE_DATA = {{ \Illuminate\Support\Js::from($data) }};

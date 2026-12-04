@@ -41,15 +41,19 @@ class VillaWifi extends Authenticatable implements Auditable
 
     public function getData(): array
     {
-        $wifi = VillaWifi::query()
+        return VillaWifi::query()
             ->where('is_active', true)
             ->orderBy('sort_order', 'asc')
             ->orderBy('id', 'asc')
-            ->first();
-
-        return [
-            'ssid'     => $wifi?->ssid ?? '',
-            'password' => $wifi?->password ?? '',
-        ];
+            ->get()
+            ->map(function ($wifi) {
+                return [
+                    'id'       => $wifi->id,
+                    'ssid'     => $wifi->ssid ?? '',
+                    'password' => $wifi->password ?? '',
+                ];
+            })
+            ->values()
+            ->all();
     }
 }

@@ -19,6 +19,10 @@ class DatabaseSeeder extends Seeder
             UserSeeder::class,
             VillaMealSeeder::class,
             VillaWifiSeeder::class,
+            VillaManagerSeeder::class,
+            VillaManagerShiftSeeder::class,
+            VillaEmergencyNumberSeeder::class,
+            NearestHospitalSeeder::class,
         ]);
     }
 }

@@ -64,10 +64,9 @@ class AgGridHelper
         array $allowedColumns
     ): void {
         /*
-         * Jangan langsung menggunakan colId dari browser ke orderBy.
-         * Gunakan whitelist untuk mencegah SQL injection.
-         */
-        $allowedColumns = $allowedColumns;
+     * Gunakan whitelist untuk mencegah SQL injection.
+     */
+        $appliedColumns = [];
 
         foreach ($sortModel as $sort) {
             $columnId = $sort['colId'] ?? null;
@@ -81,17 +80,25 @@ class AgGridHelper
                 $direction = 'asc';
             }
 
-            $query->orderBy(
-                $allowedColumns[$columnId],
-                $direction
-            );
+            $column = $allowedColumns[$columnId];
+
+            $query->orderBy($column, $direction);
+
+            $appliedColumns[] = $column;
         }
 
-        /*
-         * Sorting tambahan agar hasil konsisten jika nilai kolom sama.
-         */
+
         if (!empty($sortModel)) {
-            $query->orderByDesc('project_requests.created_at');
+            $fallbackColumn = $allowedColumns['created_at']
+                ?? $allowedColumns['id']
+                ?? null;
+
+            if (
+                $fallbackColumn !== null &&
+                !in_array($fallbackColumn, $appliedColumns, true)
+            ) {
+                $query->orderByDesc($fallbackColumn);
+            }
         }
     }
 
