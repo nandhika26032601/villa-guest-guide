@@ -124,6 +124,12 @@
 
             const $col = $('<div class="col-lg-6"></div>');
 
+            const isAndroid = /Android/i.test(navigator.userAgent);
+
+            const whatsappUrl = isAndroid
+                ? `intent://send?phone=${whatsapp}#Intent;scheme=whatsapp;package=com.whatsapp;end`
+                : `https://wa.me/${whatsapp}`;
+
             const markup = `
             <article class="contact-card ${status.active ? 'current' : ''}">
 
@@ -175,10 +181,9 @@
                         ${safe(t('call'))}
 
                     </a>
-
                     <a class="contact-btn whatsapp"
                         ${whatsapp
-                    ? 'href="whatsapp://send?phone=' + safe(whatsapp) + '" target="_blank" rel="noopener noreferrer"'
+                    ? 'href="' + safe(whatsappUrl) + '"'
                     : 'href="#" data-unconfigured="true"'}>
 
                         ${svg('message')}
