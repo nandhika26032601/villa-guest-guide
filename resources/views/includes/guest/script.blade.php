@@ -8,6 +8,11 @@
       rel="stylesheet">
 
   <style>
+      :root {
+          --bottom-nav-height: 70px;
+          --floating-wifi-gap: 15px;
+      }
+
       .contact-working-shift {
           font-size: 12px;
           line-height: 1.6;
@@ -211,7 +216,7 @@
           white-space: nowrap;
       }
 
-      /* floating button */
+      /* Floating Button */
       .floating-wifi-btn {
           position: fixed;
           right: 24px;
@@ -262,16 +267,29 @@
           stroke: currentColor;
       }
 
-      @media (max-width: 575.98px) {
+      /* Tablet & iPad */
+      @media (max-width: 1366px) {
           .floating-wifi-btn {
-              right: 16px;
-              bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-              padding: 12px 18px;
-              font-size: 13px;
+              right: 20px;
+              bottom: calc(var(--bottom-nav-height) + var(--floating-wifi-gap) + env(safe-area-inset-bottom, 0px));
           }
       }
 
-      /* end floating button */
+      /* Smartphone */
+      @media (max-width: 575.98px) {
+          .floating-wifi-btn {
+              right: 16px;
+              padding: 12px 18px;
+              font-size: 13px;
+          }
+
+          .floating-wifi-icon .icon {
+              width: 20px;
+              height: 20px;
+          }
+      }
+
+      /* End Floating Button */
   </style>
   <script>
       window.VILLA_GUIDE_DATA = {{ \Illuminate\Support\Js::from($data) }};
@@ -283,7 +301,7 @@
   <script>
       window.WIFI_CONNECT_URL =
           {{ \Illuminate\Support\Js::from(
-              route('guest-guide.wifi.connect', [
+              route('captive-portal.connect', [
                   'id' => '__ID__',
               ]),
           ) }};

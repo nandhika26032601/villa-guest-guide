@@ -27,8 +27,8 @@
 
     @include('includes.guest.floating-wifi')
 
-    <form id="wifiConnectForm" method="POST" class="d-none">
-        @csrf
+    <form id="wifiConnectForm" method="GET" class="d-none">
+        <input type="hidden" name="accepted" value="1">
     </form>
 </body>
 

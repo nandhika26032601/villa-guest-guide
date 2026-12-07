@@ -7,7 +7,7 @@
                 <span class="brand-text"><strong>Q<span class="brand-guide">Residence</span></strong><small>YOUR
                         STAY COMPANION</small></span>
             </a>
-            <div class="d-none d-lg-flex align-items-center nav-center gap-4">
+            <div class="d-none d-lg-flex align-items-center nav-center gap-4 ms-lg-5">
                 <a href="#essentials" data-i18n="navEssentials">Essentials</a>
                 <a href="#help" data-i18n="navAssistance">Assistance</a>
                 <a href="#safety" data-i18n="navSafety">Safety</a>

@@ -7,6 +7,7 @@ use App\Services\GuestGuideService;
 use App\Services\VillaManager\VillaManagerService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 
 class HomeController extends Controller
 {
@@ -21,10 +22,18 @@ class HomeController extends Controller
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function index(GuestGuideService $service)
+    public function index(Request $request, GuestGuideService $service)
     {
         $data = $service->getData();
-
+        Log::info('ARUBA CAPTIVE PORTAL INDEX', [
+            'url' => $request->url(),
+            'host' => $request->getHost(),
+            'ip' => $request->ip(),
+            'query' => $request->query(),
+            'has_session_cookie' => $request->hasCookie(
+                config('session.cookie')
+            ),
+        ]);
         return view('guest-guide.index', compact('data'));
         // return redirect()->route('dashboard', ['locale' => app()->getLocale()]);
     }

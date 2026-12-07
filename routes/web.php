@@ -31,10 +31,25 @@ Route::get(
 )
     ->withoutMiddleware([VerifyCsrfToken::class])->name('guest-guide.contacts');
 
-Route::post('/guest-guide/wifi/{id}/connect', [
-    GuestPortalController::class,
-    'connect'
-])->name('guest-guide.wifi.connect');
+// Route::post('/guest-guide/wifi/{id}/connect', [
+//     GuestPortalController::class,
+//     'connect'
+// ])->name('guest-guide.wifi.connect');
+
+Route::prefix('captive-portal')
+    ->name('captive-portal.')
+    ->group(function () {
+
+        Route::get('/{id}', [
+            GuestPortalController::class,
+            'portal'
+        ])->name('index');
+
+        Route::get('/{id}/connect', [
+            GuestPortalController::class,
+            'connect'
+        ])->name('connect');
+    });
 
 require __DIR__ . '/auth.php';
 

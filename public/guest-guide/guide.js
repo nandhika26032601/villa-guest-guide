@@ -19,7 +19,7 @@
             onLeaveTeam: 'Currently on leave', unavailableTeam: 'Currently unavailable', noWorkingShift: 'No working schedule', dayShift: 'Day shift', nightShift: 'Night shift',
             workingDays: [
                 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'
-            ], everyDay: 'Every day', allDay: 'All day', connectWifi: "Connect Wi-Fi",
+            ], everyDay: 'Every day', allDay: 'All day', connectWifi: "Tap to Connect",
         },
         id: {
             navEssentials: 'Kebutuhan utama', navAssistance: 'Bantuan', navSafety: 'Keamanan', navExplore: 'Informasi', needHelp: 'Butuh bantuan?',
@@ -40,7 +40,7 @@
                 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'
             ],
             everyDay: 'Setiap hari',
-            allDay: 'Sepanjang hari', connectWifi: "Konek Wi-Fi",
+            allDay: 'Sepanjang hari', connectWifi: "Ketuk untuk Terhubung",
         }
     };
 
@@ -178,7 +178,7 @@
 
                     <a class="contact-btn whatsapp"
                         ${whatsapp
-                    ? 'href="https://wa.me/' + safe(whatsapp) + '" target="_blank" rel="noopener noreferrer"'
+                    ? 'href="whatsapp://send?phone=' + safe(whatsapp) + '" target="_blank" rel="noopener noreferrer"'
                     : 'href="#" data-unconfigured="true"'}>
 
                         ${svg('message')}

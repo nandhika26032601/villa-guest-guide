@@ -80,5 +80,11 @@ class Kernel extends HttpKernel
         'role_or_permission' => RoleOrPermissionMiddleware::class,
         'has.role' => \App\Http\Middleware\HasRoleMiddleware::class,
         'setlocale' => \App\Http\Middleware\SetLocale::class,
+
+        'villa.network' =>
+        \App\Http\Middleware\EnsureVillaNetwork::class,
+
+        'villa.guest' =>
+        \App\Http\Middleware\EnsureVillaGuestSession::class,
     ];
 }

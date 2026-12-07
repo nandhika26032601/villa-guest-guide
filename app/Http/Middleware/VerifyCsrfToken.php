@@ -12,6 +12,7 @@ class VerifyCsrfToken extends Middleware
      * @var array<int, string>
      */
     protected $except = [
-        //
+        'guest-guide/wifi/*/connect',
+        'captive-portal/connect',
     ];
 }
