@@ -6,6 +6,7 @@ use App\Http\Controllers\GuestPortalController;
 use App\Http\Controllers\HomeController;
 use App\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Session;
 
@@ -50,6 +51,22 @@ Route::prefix('captive-portal')
             'connect'
         ])->name('connect');
     });
+
+Route::get('/aruba-test', function () {
+
+    Log::info('ARUBA TEST ACKNOWLEDGEMENT', [
+        'url' => request()->fullUrl(),
+        'ip' => request()->ip(),
+        'scheme' => request()->getScheme(),
+    ]);
+
+    return response('InstantOn.Acknowledge', 200)
+        ->withHeaders([
+            'Content-Type' => 'text/plain',
+            'Cache-Control' => 'no-store',
+        ]);
+});
+
 
 require __DIR__ . '/auth.php';
 
@@ -96,5 +113,7 @@ Route::middleware([
                     require __DIR__ . '/villa-manager/nearest-hospital.php';
                 });
             });
+
+            Route::get('logs', [\Rap2hpoutre\LaravelLogViewer\LogViewerController::class, 'index']);
         }
     );

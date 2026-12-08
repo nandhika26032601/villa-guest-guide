@@ -11,6 +11,26 @@ class GuestPortalController extends Controller
 {
     public function connect(Request $request, string $id)
     {
+        Log::info('ARUBA CONNECT PRODUCTION', [
+            'wifi_id' => $id,
+            'url' => $request->fullUrl(),
+            'host' => $request->getHost(),
+            'scheme' => $request->getScheme(),
+            'is_secure' => $request->isSecure(),
+            'ip' => $request->ip(),
+            'method' => $request->method(),
+            'query' => $request->query(),
+
+            'captive_portal_enabled' =>
+            config('aruba.captive_portal_enabled'),
+
+            'acknowledgement' =>
+            config('aruba.acknowledgement'),
+
+            'has_session_cookie' =>
+            $request->hasCookie(config('session.cookie')),
+        ]);
+
         abort_unless(
             config('aruba.captive_portal_enabled'),
             403
