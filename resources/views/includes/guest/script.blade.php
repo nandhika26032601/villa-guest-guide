@@ -309,4 +309,22 @@
   <script src="{{ asset('guest-guide/jquery.min.js') }}"></script>
   <script src="{{ asset('guest-guide/bootstrap.bundle.min.js') }}"></script>
   <script src="{{ asset('guest-guide/guide.js') }}"></script>
+  @if (request()->boolean('preview'))
+      <style>
+          html,
+          body {
+              width: 100%;
+              height: auto !important;
+              min-height: 100%;
+              overflow-y: auto !important;
+              overflow-x: hidden !important;
+              touch-action: pan-y;
+              -webkit-overflow-scrolling: touch;
+          }
+
+          #floatingWifiConnect {
+              display: none !important;
+          }
+      </style>
+  @endif
   @stack('scripts')
