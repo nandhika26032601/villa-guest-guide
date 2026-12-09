@@ -21,15 +21,135 @@
 
     <main id="home" class="site-container container-fluid">
         @yield('contents')
+
+
+        @if (request()->boolean('preview'))
+            <style>
+                /* ==============================
+           PREVIEW MODE
+        ============================== */
+
+                html {
+                    touch-action: pan-y;
+                }
+
+                a,
+                button,
+                input,
+                textarea,
+                select,
+                label,
+                summary,
+                [role="button"],
+                [onclick] {
+                    pointer-events: none !important;
+                    cursor: default !important;
+                }
+
+                #floatingWifiConnect {
+                    display: none !important;
+                }
+            </style>
+
+            <script>
+                (function() {
+
+                    'use strict';
+
+                    /**
+                     * Disable click interaction.
+                     */
+                    document.addEventListener(
+                        'click',
+                        function(event) {
+
+                            event.preventDefault();
+
+                            event.stopImmediatePropagation();
+
+                        },
+                        true
+                    );
+
+                    /**
+                     * Disable double click.
+                     */
+                    document.addEventListener(
+                        'dblclick',
+                        function(event) {
+
+                            event.preventDefault();
+
+                            event.stopImmediatePropagation();
+
+                        },
+                        true
+                    );
+
+                    /**
+                     * Disable form submission.
+                     */
+                    document.addEventListener(
+                        'submit',
+                        function(event) {
+
+                            event.preventDefault();
+
+                            event.stopImmediatePropagation();
+
+                        },
+                        true
+                    );
+
+                    /**
+                     * Disable context menu.
+                     */
+                    document.addEventListener(
+                        'contextmenu',
+                        function(event) {
+
+                            event.preventDefault();
+
+                        },
+                        true
+                    );
+
+                    /**
+                     * Disable keyboard activation,
+                     * but allow scrolling with keyboard.
+                     */
+                    document.addEventListener(
+                        'keydown',
+                        function(event) {
+
+                            if (
+                                event.key === 'Enter' ||
+                                event.key === 'Tab'
+                            ) {
+
+                                event.preventDefault();
+
+                                event.stopImmediatePropagation();
+
+                            }
+
+                        },
+                        true
+                    );
+
+                })();
+            </script>
+        @endif
+
     </main>
 
     @include('includes.guest.footer')
 
-    @include('includes.guest.floating-wifi')
+    {{-- @include('includes.guest.floating-wifi')
 
     <form id="wifiConnectForm" method="GET" class="d-none">
         <input type="hidden" name="accepted" value="1">
-    </form>
+    </form> --}}
 </body>
 
 </html>

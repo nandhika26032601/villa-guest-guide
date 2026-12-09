@@ -22,11 +22,11 @@
                             <use href="#i-message" />
                         </svg><span data-i18n="talkToTeam">Need help?</span></a>
 
-                    <a href="https://web.urecel.com/villa-guest-guide/public/aruba-test" class="btn btn-success">
+                    {{-- <a href="https://web.urecel.com/villa-guest-guide/public/aruba-test" class="btn btn-success">
 
                         Test Aruba Connection
 
-                    </a>
+                    </a> --}}
                 </div>
                 <div class="hero-bottom">
                     <div class="hero-line"></div><span data-i18n="heroFootnote">A little more ease, a lot more
