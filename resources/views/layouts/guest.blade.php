@@ -23,15 +23,34 @@
         @yield('contents')
 
 
+
         @if (request()->boolean('preview'))
             <style>
-                /* ==============================
-           PREVIEW MODE
-        ============================== */
+                /* ========================================
+           PREVIEW MODE - SCROLLING
+        ======================================== */
 
-                html {
+                html,
+                body {
+                    width: 100%;
+
+                    height: auto !important;
+                    min-height: 100%;
+
+                    overflow-y: auto !important;
+                    overflow-x: hidden !important;
+
                     touch-action: pan-y;
+
+                    -webkit-overflow-scrolling: touch;
+
+                    overscroll-behavior-x: none;
                 }
+
+
+                /* ========================================
+           DISABLE INTERACTIVE ELEMENTS
+        ======================================== */
 
                 a,
                 button,
@@ -43,80 +62,83 @@
                 [role="button"],
                 [onclick] {
                     pointer-events: none !important;
+
                     cursor: default !important;
                 }
+
+
+                /* ========================================
+           HIDE FLOATING WIFI BUTTON
+        ======================================== */
 
                 #floatingWifiConnect {
                     display: none !important;
                 }
             </style>
 
+
             <script>
                 (function() {
 
                     'use strict';
+
+
+                    /**
+                     * Prevent interaction without
+                     * interrupting mobile scrolling.
+                     */
+                    function preventInteraction(event) {
+
+                        event.preventDefault();
+
+                        event.stopImmediatePropagation();
+
+                    }
+
 
                     /**
                      * Disable click interaction.
                      */
                     document.addEventListener(
                         'click',
-                        function(event) {
-
-                            event.preventDefault();
-
-                            event.stopImmediatePropagation();
-
-                        },
+                        preventInteraction,
                         true
                     );
+
 
                     /**
                      * Disable double click.
                      */
                     document.addEventListener(
                         'dblclick',
-                        function(event) {
-
-                            event.preventDefault();
-
-                            event.stopImmediatePropagation();
-
-                        },
+                        preventInteraction,
                         true
                     );
+
 
                     /**
                      * Disable form submission.
                      */
                     document.addEventListener(
                         'submit',
-                        function(event) {
-
-                            event.preventDefault();
-
-                            event.stopImmediatePropagation();
-
-                        },
+                        preventInteraction,
                         true
                     );
+
 
                     /**
                      * Disable context menu.
                      */
                     document.addEventListener(
                         'contextmenu',
-                        function(event) {
-
-                            event.preventDefault();
-
-                        },
+                        preventInteraction,
                         true
                     );
 
+
                     /**
-                     * Disable keyboard activation,
-                     * but allow scrolling with keyboard.
+                     * Disable keyboard activation.
+                     * Keep keyboard scrolling available.
                      */
                     document.addEventListener(
                         'keydown',
@@ -127,9 +149,7 @@
                                 event.key === 'Tab'
                             ) {
 
-                                event.preventDefault();
-
-                                event.stopImmediatePropagation();
+                                preventInteraction(event);
 
                             }
 
@@ -137,9 +157,23 @@
                         true
                     );
 
+
+                    /**
+                     * Remove interactive elements
+                     * from keyboard tab navigation.
+                     */
+                    document.querySelectorAll(
+                        'a, button, input, textarea, select, [tabindex]'
+                    ).forEach(function(element) {
+
+                        element.setAttribute('tabindex', '-1');
+
+                    });
+
                 })();
             </script>
         @endif
+
 
     </main>
 
