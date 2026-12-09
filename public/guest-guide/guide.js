@@ -92,6 +92,7 @@
 
         return statuses[person.status] ?? statuses.UNAVAILABLE;
     }
+
     function renderContacts() {
         const contacts = Array.isArray(guide.contacts)
             ? guide.contacts
@@ -126,9 +127,24 @@
 
             const isAndroid = /Android/i.test(navigator.userAgent);
 
-            const whatsappUrl = isAndroid
-                ? `intent://send?phone=${whatsapp}#Intent;scheme=whatsapp;package=com.whatsapp;end`
-                : `https://wa.me/${whatsapp}`;
+            const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+            let whatsappUrl;
+
+            if (isAndroid) {
+
+                whatsappUrl =
+                    `intent://send?phone=${whatsapp}#Intent;scheme=whatsapp;package=com.whatsapp;end`;
+
+            } else if (isIOS) {
+
+                whatsappUrl = `whatsapp://send?phone=${whatsapp}`;
+
+            } else {
+
+                whatsappUrl = `https://wa.me/${whatsapp}`;
+
+            }
 
             const markup = `
             <article class="contact-card ${status.active ? 'current' : ''}">
@@ -163,33 +179,46 @@
                 <div class="contact-divider"></div>
 
                 <div class="contact-blurb">
+
                     ${svg('clock')}
 
                     <span>
                         ${safe(t(status.description))}
                     </span>
+
                 </div>
 
                 <div class="contact-actions">
 
+                    <!-- PHONE CALL -->
+
                     <a class="contact-btn call-btn"
                         ${phone
-                    ? 'href="tel:' + safe(phone) + '"'
-                    : 'href="#" data-unconfigured="true"'}>
+                    ? `href="tel:${safe(phone)}"`
+                    : 'href="#" data-unconfigured="true"'
+                }>
 
                         ${svg('phone')}
                         ${safe(t('call'))}
 
                     </a>
-                    <a class="contact-btn whatsapp"
-                        ${whatsapp
-                    ? 'href="' + safe(whatsappUrl) + '"'
-                    : 'href="#" data-unconfigured="true"'}>
 
-                        ${svg('message')}
-                        ${safe(t('whatsapp'))}
+                    <!-- WHATSAPP -->
 
-                    </a>
+                 <a class="contact-btn whatsapp"
+                    ${whatsapp ? `href="${safe(whatsappUrl)}"
+                    ${!isAndroid && !isIOS
+                        ? 'target="_blank" rel="noopener noreferrer"'
+                        : ''
+                    }
+                `
+                    : 'href="#" data-unconfigured="true"'
+                }>
+
+                    ${svg('message')}
+                    ${safe(t('whatsapp'))}
+
+                </a>
 
                 </div>
 
@@ -199,6 +228,7 @@
             $col.html(markup).appendTo($root);
         });
     }
+
 
     function renderMeals() {
         const meals = Array.isArray(guide.meals)

@@ -21,6 +21,7 @@
 
     <main id="home" class="site-container container-fluid">
         @yield('contents')
+
     </main>
 
     @include('includes.guest.footer')
